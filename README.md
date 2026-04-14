@@ -6,7 +6,7 @@
 
 ---
 
-Undergraduate Computer Science & Engineering student specialising in **Cybersecurity** at **Sathyabama Institute of Science and Technology**. Focused on offensive security research — from binary exploitation and reverse engineering to embedded systems and wireless security.
+Undergraduate Computer Science & Engineering student specialising in **Cybersecurity** at **Sathyabama Institute of Science and Technology**. Focused on offensive security research - from binary exploitation and reverse engineering to embedded systems and wireless security.
 
 ---
 
@@ -71,7 +71,7 @@ Prototyping on ESP32, Arduino, and Raspberry Pi. Working on SDR-based attacks, R
 - 🏴 I embed *real* and *decoy flags* in encrypted network streams just to see who can find them
 - 🔩 I've built custom RFID cloning rigs from scratch using off-the-shelf hardware
 - 📡 I can read RF signals before I read the morning news
-- 🧩 I design CTF challenges that have stumped people for days — and I enjoy every second of it
+- 🧩 I design CTF challenges that have stumped people for days - and I enjoy every second of it
 
 ---
 
