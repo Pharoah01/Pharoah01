@@ -1,84 +1,87 @@
-# 👋 Hey there! I'm **HexPh4r40h** 👾
+# HexPh4r40h
 
-## 🛡️ Cybersecurity Enthusiast | 🧠 Reverse Engineer | 🤖 AI/ML Explorer | 🎯 CTF Player | 🔩 Hardware Tinkerer
+**Cybersecurity Researcher · Reverse Engineer · CTF Player · Hardware Tinkerer**
 
 ![Profile Views](https://komarev.com/ghpvc/?username=Pharoah01&label=Profile%20Views&color=blueviolet&style=flat-square)
 
 ---
 
-### 🚀 About Me
-
-🎓 I'm an undergraduate Computer Science & Engineering student specializing in **Cybersecurity** at **Sathyabama Institute of Science and Technology**.
-
-🔐 I'm deeply passionate about information security — from **reverse engineering malware** and **binary exploitation** to crafting and solving **CTF challenges** and conducting deep-dive research in **AI/ML for cybersecurity**.
-
-💻 Currently exploring the intersection of **artificial intelligence**, **malware detection**, and **embedded systems security**, especially involving **microcontrollers**, **RF technologies**, and **5G networks**.
-
-👾 I go by **HexPh4r40h** in CTF and RE communities — known for building tricky challenges and solving some of the toughest ones out there.
+Undergraduate Computer Science & Engineering student specialising in **Cybersecurity** at **Sathyabama Institute of Science and Technology**. Focused on offensive security research — from binary exploitation and reverse engineering to embedded systems and wireless security.
 
 ---
 
-### 🛠️ What I Do
+### What I Work On
 
-- 🏴‍☠️ **CTF Competitor & Challenge Designer**  
-  - Participating in international CTFs & building realistic attack/defense labs.
-  - Designing binary exploitation, cryptography, and network forensics puzzles.
+**Reverse Engineering & Exploit Development**
+Analysing binaries with Ghidra, IDA Pro, and Radare2. Rebuilding and designing custom exploitation challenges with real-world attack patterns.
 
-- 🔍 **Reverse Engineering & Exploit Development**  
-  - Beginner in analyzing binaries using **Ghidra**, **IDA Pro**, and **Radare2**.
-  - Rebuilding iconic challenges (like those from picoCTF) with custom twists.
+**CTF Competition & Challenge Design**
+Competing in international CTFs and building realistic attack/defence labs. Specialising in binary exploitation, cryptography, and network forensics puzzles.
 
-- 🤖 **AI/ML in Cybersecurity**  
-  - Practicing Building anomaly detection systems, malware classifiers, and automating security analysis using **TensorFlow**, **PyTorch**, and **Scikit-learn**.
-
-- ⚙️ **Embedded & Wireless Security Projects**  
-  - Prototyping on **ESP32**, **Arduino**, and **Raspberry Pi**.
-  - Working on **wireless communication**, **SDR-based attacks**, and **5G security** applications.
+**Embedded & Wireless Security**
+Prototyping on ESP32, Arduino, and Raspberry Pi. Working on SDR-based attacks, RFID/NFC security, and 5G network security research.
 
 ---
 
-### 🧠 Skills
+### Skills
 
-- **Languages:** Python, C, Java, Bash  
-- **Domains:** Reverse Engineering, Binary Exploitation, Cryptography, Network Security, Forensics  
-- **Tools & Frameworks:**  
-  `Ghidra` · `IDA Pro` · `Radare2` · `Wireshark` · `Burp Suite` · `Metasploit`  
-  `TensorFlow` · `PyTorch` · `Scikit-learn`  
-- **Hardware & Wireless:**  
-  `Arduino` · `ESP32` · `Raspberry Pi` · `SDR` · `RFID/NFC`
+| Domain | Details |
+|---|---|
+| Languages | Python · C · Java · Bash |
+| Security | Reverse Engineering · Binary Exploitation · Cryptography · Network Security · Forensics |
+| Tools | Ghidra · IDA Pro · Radare2 · Wireshark · Burp Suite · Metasploit |
+| Hardware & Wireless | Arduino · ESP32 · Raspberry Pi · SDR · RFID/NFC |
 
 ---
 
-### 🧰 Tech Stack
+### Tech Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,c,java,bash,linux,arduino,raspberrypi,github,git,ghidra,ida,radare2,wireshark,burpsuite,tensorflow,pytorch" />
+  <img src="https://skillicons.dev/icons?i=python,c,java,bash,linux" />
+</p>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=arduino,raspberrypi,github,git" />
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Ghidra-FF0000?style=for-the-badge&logo=data:image/png;base64,iVBORw0KGgo=&logoColor=white" />
+  <img src="https://img.shields.io/badge/IDA%20Pro-4B0082?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/Radare2-000000?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" />
+  <img src="https://img.shields.io/badge/Burp%20Suite-FF6633?style=for-the-badge&logo=portswigger&logoColor=white" />
+  <img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logoColor=white" />
 </p>
 
 ---
 
-### 📊 GitHub Stats
+### GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&theme=radical" alt="HexPh4r40h's GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&theme=radical" alt="Top languages" />
+  <img src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&theme=radical&hide_border=true&include_all_commits=true&count_private=true" height="165" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&theme=radical&hide_border=true" height="165" />
+</p>
+
+<p align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Pharoah01&theme=radical&hide_border=true" />
 </p>
 
 ---
 
-### 💡 Fun Fact
+### Fun Facts
 
-I love embedding *real* and *decoy flags* in encrypted network streams just to see who can find them 😏
-
----
-
-### 📫 Connect With Me
-
-- 🔗 [LinkedIn](https://www.linkedin.com/in/elavarasan-t-a5971b2a5)  
-- 🌐 [Personal Blog](https://pharoah.in.net/pages/blog)  
-- 🐙 [GitHub](https://github.com/Pharoah01)
+- 🏴 I embed *real* and *decoy flags* in encrypted network streams just to see who can find them
+- 🔩 I've built custom RFID cloning rigs from scratch using off-the-shelf hardware
+- 📡 I can read RF signals before I read the morning news
+- 🧩 I design CTF challenges that have stumped people for days — and I enjoy every second of it
 
 ---
 
-> 🧠 _"Breaking the code to protect the world."_  
+### Connect
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/elavarasan-t-a5971b2a5)
+[![Blog](https://img.shields.io/badge/Blog-FF5722?style=for-the-badge&logo=blogger&logoColor=white)](https://pharoah.in.net/pages/blog)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Pharoah01)
+
+---
+
+> *"Breaking the code to protect the world."*  
 > — **HexPh4r40h**
