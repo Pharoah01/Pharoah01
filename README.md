@@ -1,6 +1,6 @@
 # HexPh4r40h
 
-**Cybersecurity Researcher · Reverse Engineer · CTF Player · Hardware Tinkerer**
+**Cybersecurity Researcher · Reverse Engineer · CTF Player · Software Developer**
 
 ![Profile Views](https://komarev.com/ghpvc/?username=Pharoah01&label=Profile%20Views&color=blueviolet&style=flat-square)
 
@@ -17,9 +17,6 @@ Analysing binaries with Ghidra, IDA Pro, and Radare2. Rebuilding and designing c
 
 **CTF Competition & Challenge Design**
 Competing in international CTFs and building realistic attack/defence labs. Specialising in binary exploitation, cryptography, and network forensics puzzles.
-
-**Embedded & Wireless Security**
-Prototyping on ESP32, Arduino, and Raspberry Pi. Working on SDR-based attacks, RFID/NFC security, and 5G network security research.
 
 ---
 
@@ -69,8 +66,7 @@ Prototyping on ESP32, Arduino, and Raspberry Pi. Working on SDR-based attacks, R
 ### Fun Facts
 
 - 🏴 I embed *real* and *decoy flags* in encrypted network streams just to see who can find them
-- 🔩 I've built custom RFID cloning rigs from scratch using off-the-shelf hardware
-- 📡 I can read RF signals before I read the morning news
+
 - 🧩 I design CTF challenges that have stumped people for days - and I enjoy every second of it
 
 ---
