@@ -27,7 +27,6 @@ Competing in international CTFs and building realistic attack/defence labs. Spec
 | Languages | Python · C · Java · Bash |
 | Security | Reverse Engineering · Binary Exploitation · Cryptography · Network Security · Forensics |
 | Tools | Ghidra · IDA Pro · Radare2 · Wireshark · Burp Suite · Metasploit |
-| Hardware & Wireless | Arduino · ESP32 · Raspberry Pi · SDR · RFID/NFC |
 
 ---
 
