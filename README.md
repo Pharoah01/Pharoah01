@@ -80,4 +80,4 @@ Competing in international CTFs and building realistic attack/defence labs. Spec
 ---
 
 > *"Breaking the code to protect the world."*  
-> — **HexPh4r40h**
+> - **HexPh4r40h**
