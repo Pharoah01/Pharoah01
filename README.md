@@ -1,138 +1,79 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="Case File No. 0x50483430 — HexPh4r40h, Cybersecurity Researcher, Reverse Engineer, CTF Player, Software Developer"/>
+<img src="Assets/forensic/hero.svg" width="100%" alt="Case File No. 0x50483430. HexPh4r40h: cybersecurity researcher, reverse engineer, CTF player, software developer. Status active. Classified.">
 
-<img src="https://komarev.com/ghpvc/?username=Pharoah01&label=FILE%20ACCESSES&color=ff4d4d&style=flat-square" alt="File accesses"/>
+<img src="https://komarev.com/ghpvc/?username=Pharoah01&label=FILE%20ACCESSES&color=ff4d4d&style=for-the-badge&labelColor=0b0f14" alt="File accesses">
+<img src="https://img.shields.io/badge/STATUS-ACTIVE-39ff88?style=for-the-badge&labelColor=0b0f14" alt="Status: active">
+<img src="https://img.shields.io/badge/FOCUS-OFFENSIVE%20SECURITY-c9a227?style=for-the-badge&labelColor=0b0f14" alt="Focus: offensive security">
+
+<br><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="Assets/forensic/chap-subject-light.svg"><img src="Assets/forensic/chap-subject.svg" width="100%" alt="Chapter I: The Subject"></picture>
+<img src="Assets/forensic/subject.svg" width="100%" alt="Case file 001, subject profile. Alias HexPh4r40h. Cybersecurity researcher and reverse engineer. Sathyabama Institute of Science and Technology, B.E. CSE, cybersecurity specialisation. Focus: binary exploitation, reverse engineering, embedded systems, wireless security.">
+
+<br>
+<picture><source media="(prefers-color-scheme: light)" srcset="Assets/forensic/chap-locker-light.svg"><img src="Assets/forensic/chap-locker.svg" width="100%" alt="Chapter II: The Locker"></picture>
+<img src="Assets/forensic/locker.svg" width="100%" alt="Skill clearance levels. Level 5: Python, C, Reverse Engineering, Binary Exploitation. Level 4: Ghidra, IDA Pro, Radare2, Cryptography. Level 3: Bash, Wireshark, Burp Suite, Network Forensics. Level 2: Java, Metasploit, Arduino, Raspberry Pi.">
+
+<br>
+<picture><source media="(prefers-color-scheme: light)" srcset="Assets/forensic/chap-exhibits-light.svg"><img src="Assets/forensic/chap-exhibits.svg" width="100%" alt="Chapter III: The Exhibits"></picture>
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 📁 `01` · SUBJECT PROFILE
-
-| FIELD | ENTRY |
-|:--|:--|
-| **ALIAS** | `HexPh4r40h` |
-| **OCCUPATION** | Cybersecurity Researcher · Reverse Engineer · CTF Player · Software Developer |
-| **INSTITUTION** | Sathyabama Institute of Science and Technology |
-| **PROGRAMME** | B.E. Computer Science & Engineering — Cybersecurity specialisation |
-| **MODUS OPERANDI** | Offensive security research: binary exploitation, reverse engineering, embedded systems, wireless security |
-| **STATUS** | 🟢 `ACTIVE` |
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 🔍 `02` · AREAS OF INVESTIGATION
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**🧬 EXHIBIT A**
-`REVERSE ENGINEERING & EXPLOIT DEV`
-
-Dissecting binaries with Ghidra, IDA Pro and Radare2. Rebuilding and designing custom exploitation challenges around real-world attack patterns.
-
-</td>
-<td width="33%" valign="top">
-
-**🏴 EXHIBIT B**
-`CTF COMPETITION & CHALLENGE DESIGN`
-
-Competing in international CTFs and building realistic attack/defence labs. Specialising in binary exploitation, cryptography and network forensics.
-
-</td>
-<td width="33%" valign="top">
-
-**📡 EXHIBIT C**
-`EMBEDDED & WIRELESS SECURITY`
-
-Probing hardware and radio: Arduino and Raspberry Pi based tooling for embedded systems and wireless security research.
-
-</td>
-</tr>
-</table>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 🧪 `03` · EVIDENCE LOCKER
-
-| CATEGORY | ITEMS RECOVERED |
-|:--|:--|
-| 💻 **Languages** | `Python` · `C` · `Java` · `Bash` |
-| 🛡️ **Security** | `Reverse Engineering` · `Binary Exploitation` · `Cryptography` · `Network Security` · `Forensics` |
-| 🛠️ **Tools** | `Ghidra` · `IDA Pro` · `Radare2` · `Wireshark` · `Burp Suite` · `Metasploit` |
+<!-- EXHIBITS:START  (replace the placeholder links with your real repo URLs) -->
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,c,java,bash,linux,arduino,raspberrypi,git,github&theme=dark" alt="Tech stack icons"/>
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-01.svg" width="32.5%" alt="Exhibit 01"></a>
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-02.svg" width="32.5%" alt="Exhibit 02"></a>
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-03.svg" width="32.5%" alt="Exhibit 03"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Ghidra-8B0000?style=for-the-badge&logoColor=white" alt="Ghidra"/>
-  <img src="https://img.shields.io/badge/IDA%20Pro-4B0082?style=for-the-badge&logoColor=white" alt="IDA Pro"/>
-  <img src="https://img.shields.io/badge/Radare2-111111?style=for-the-badge&logoColor=white" alt="Radare2"/>
-  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" alt="Wireshark"/>
-  <img src="https://img.shields.io/badge/Burp%20Suite-FF6633?style=for-the-badge&logo=portswigger&logoColor=white" alt="Burp Suite"/>
-  <img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logoColor=white" alt="Metasploit"/>
-</p>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 📊 `04` · CASE ANALYTICS
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9&icon_color=39ff88" alt="GitHub stats"/>
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&hide_border=true&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9" alt="Top languages"/>
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Pharoah01&hide_border=true&background=0b0f14&ring=ff4d4d&fire=ffb000&currStreakLabel=39ff88&sideLabels=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=7d8590" alt="Contribution streak"/>
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Pharoah01&bg_color=0b0f14&color=39ff88&line=ff4d4d&point=ffffff&area=true&hide_border=true" width="100%" alt="Activity timeline"/>
-</p>
-
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 🗣️ `05` · WITNESS STATEMENTS
-
-> **WITNESS #1** — *"He embeds **real** and **decoy flags** inside encrypted network streams just to see who can find them."*
->
-> **WITNESS #2** — *"His CTF challenges have stumped people for days. He enjoys every second of it."*
-
+<div align="center">
 <details>
-<summary><b>🔒 OPEN SEALED ENVELOPE</b> <i>(clearance required)</i></summary>
+<summary><kbd>&nbsp;▼&nbsp; OPEN THE FULL EVIDENCE LOCKER &nbsp;▼&nbsp;</kbd> &nbsp;<sub>+3 more exhibits, 1 still classified</sub></summary>
 
-<br/>
-
-```text
-> decrypting envelope ........ [OK]
-> verifying clearance ........ [OK]
-> contents: 1 flag, 3 decoys, 0 mercy
-> hint: the real one is never where the stream says it is.
-```
+<p align="center">
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-04.svg" width="32.5%" alt="Exhibit 04"></a>
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-05.svg" width="32.5%" alt="Exhibit 05"></a>
+  <a href="https://github.com/Pharoah01?tab=repositories"><img src="Assets/forensic/exhibit-06.svg" width="32.5%" alt="Exhibit 06: classified"></a>
+</p>
 
 </details>
+</div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
-
-## 🔗 `06` · CHAIN OF CUSTODY
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/elavarasan-t-a5971b2a5"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://hexpharoah.info/posts/"><img src="https://img.shields.io/badge/Case%20Notes%20(Blog)-FF5722?style=for-the-badge&logo=blogger&logoColor=white" alt="Blog"/></a>
-  <a href="https://github.com/Pharoah01"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
-</p>
-
-<br/>
+<!-- EXHIBITS:END -->
 
 <div align="center">
 
-**FINAL STATEMENT OF THE SUBJECT**
+<br>
+<picture><source media="(prefers-color-scheme: light)" srcset="Assets/forensic/chap-notes-light.svg"><img src="Assets/forensic/chap-notes.svg" width="100%" alt="Chapter IV: Field Notes"></picture>
+<img src="Assets/forensic/notes.svg" width="100%" alt="Interview transcript. Investigator: What do you hide inside encrypted network streams? HexPh4r40h: Real flags. And decoys. Just to see who finds them. Investigator: How long do your challenges usually hold people? HexPh4r40h: Days. I enjoy every second of it. Investigator: Why do you break code? HexPh4r40h: To protect the world.">
 
-*"Breaking the code to protect the world."*
-**— HexPh4r40h**
+<br>
 
-<img src="assets/footer.svg" width="100%" alt="Case status: open. Investigation ongoing."/>
+<a href="https://www.linkedin.com/in/elavarasan-t-a5971b2a5"><img src="Assets/forensic/btn-linkedin.svg" width="30%" alt="LinkedIn: open a secure channel"></a>
+<a href="https://hexpharoah.info/posts/"><img src="Assets/forensic/btn-blog.svg" width="30%" alt="Case notes: read the write-ups"></a>
+<a href="https://github.com/Pharoah01"><img src="Assets/forensic/btn-github.svg" width="30%" alt="GitHub: browse the evidence"></a>
+
+<br><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="Assets/forensic/chap-surveillance-light.svg"><img src="Assets/forensic/chap-surveillance.svg" width="100%" alt="Chapter V: Surveillance"></picture>
+
+<img src="https://streak-stats.demolab.com/?user=Pharoah01&hide_border=true&border_radius=14&background=0b0f14&ring=ff4d4d&fire=ffb000&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=39ff88&sideLabels=7d8590&dates=7d8590&stroke=263241" width="62%" alt="Contribution streak">
+
+<br>
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9&icon_color=39ff88" alt="GitHub stats">
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&hide_border=true&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9" alt="Top languages">
+
+<br><br>
+
+<details>
+<summary><kbd>&nbsp;🔒&nbsp; do NOT open this&nbsp;</kbd></summary>
+<br>
+<img src="Assets/forensic/evidence.svg" width="100%" alt="Exhibit 000, raw stream capture. Three flags detected, one real, two decoys. You opened it. No half measures.">
+</details>
+
+<br>
+
+<img src="Assets/forensic/footer.svg" width="100%" alt="End credits. Directed by HexPh4r40h. Case status open. Breaking the code to protect the world.">
 
 </div>
