@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="200" viewBox="0 0 290 200" role="img" aria-label="Exhibit 06, status CLASSIFIED: Exhibit Title #6. Replace me: something not ready to be public yet. Tags: ???.">
+<defs></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+<rect x="0.5" y="12.5" width="289" height="187" rx="10" fill="#111923" stroke="#263241"/>
+<path d="M14 12 V6 Q14 0 20 0 H104 Q110 0 113 6 L120 12 Z" fill="#c9a227"/>
+<text x="22" y="10" font-size="10" font-weight="700" fill="#1a1405" letter-spacing="1.5">EXHIBIT 06</text>
+<g transform="translate(236 34) rotate(-8)"><rect x="-42" y="-11" width="84" height="22" rx="3" fill="none" stroke="#ff4d4d" stroke-width="2"/><text x="0" y="5" font-size="11" font-weight="700" fill="#ff4d4d" text-anchor="middle" letter-spacing="2">CLASSIFIED</text><animate attributeName="opacity" values="1;1;0.55;1" keyTimes="0;0.7;0.85;1" dur="3s" begin="1.7999999999999998s" repeatCount="indefinite"/></g>
+<text x="22" y="72" font-size="17" font-weight="700" fill="#e6edf3">Exhibit Title #6</text>
+<text x="22" y="96" font-size="12" fill="#7d8590">Replace me: something not ready</text>
+<text x="22" y="114" font-size="12" fill="#7d8590">to be public yet.</text>
+<rect x="22" y="150" width="246" height="1" fill="#263241"/>
+<rect x="22" y="160" width="38" height="22" rx="4" fill="#0f1620" stroke="#ff4d4d" stroke-opacity="0.6"/><text x="41" y="175" font-size="11" fill="#e6edf3" text-anchor="middle">???</text>
+<rect x="1" y="14" width="288" height="2" fill="#39ff88" opacity="0.18"><animate attributeName="y" values="14;196;14" dur="4.5s" begin="3.0s" repeatCount="indefinite"/></rect>
+<path d="M6 30 V16 H20 M270 16 H284 V30 M284 184 V198 H270 M20 198 H6 V184" fill="none" stroke="#39ff88" stroke-width="1.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.8s" begin="2.4000000000000004s" repeatCount="indefinite"/></path>
+</svg>

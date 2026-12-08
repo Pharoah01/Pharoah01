@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="60" viewBox="0 0 280 60" role="img" aria-label="Github: browse the evidence">
+<defs><clipPath id="bt27"><rect width="280" height="60" rx="10"/></clipPath><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+<g clip-path="url(#bt27)"><rect width="280" height="60" rx="10" fill="#111923"/><rect width="6" height="60" fill="#39ff88"/><text x="28" y="27" font-size="17" font-weight="700" fill="#e6edf3" letter-spacing="2">GITHUB</text><text x="28" y="46" font-size="11" fill="#7d8590" letter-spacing="1">browse the evidence</text><text x="250" y="38" font-size="22" fill="#39ff88" text-anchor="middle">→<animate attributeName="x" values="246;254;246" dur="1.4s" repeatCount="indefinite"/></text><rect x="-90" y="0" width="70" height="60" fill="url(#sh)" transform="skewX(-20)"><animate attributeName="x" values="-90;340" dur="3.2s" repeatCount="indefinite"/></rect></g><rect x="0.5" y="0.5" width="279" height="59" rx="10" fill="none" stroke="#39ff88" stroke-opacity="0.6"/>
+</svg>

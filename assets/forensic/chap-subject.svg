@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="Chapter I: THE SUBJECT">
+<defs><clipPath id="rv1"><rect x="146" y="4" width="0" height="44"><animate attributeName="width" values="0;0;560;560" keyTimes="0;0.0250;0.1167;1" dur="12s" repeatCount="indefinite"/></rect></clipPath></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+
+<rect x="0" y="56" width="900" height="2" fill="#263241"/>
+<rect x="-140" y="56" width="140" height="2" fill="#39ff88">
+  <animate attributeName="x" values="-140;900" dur="3.6s" repeatCount="indefinite"/>
+</rect>
+<rect x="0" y="8" width="128" height="32" rx="4" fill="#c9a227"/>
+<text x="64" y="29" font-size="13" font-weight="700" fill="#1a1405" text-anchor="middle" letter-spacing="1.5">CHAPTER I</text>
+<g clip-path="url(#rv1)"><text x="146" y="37" font-size="28" font-weight="700" fill="#e6edf3" letter-spacing="2">THE SUBJECT</text></g>
+<text x="896" y="36" font-size="12" fill="#7d8590" text-anchor="end" letter-spacing="1">// identity confirmed</text>
+
+</svg>
