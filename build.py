@@ -674,11 +674,23 @@ def plt_buttons():
         '<circle cx="39" cy="33" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
         '<path d="M30 30.5 V38.5 M30 36.5 C30 34 39 36 39 35.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
     )
+    icon_exhibits = (
+        '<rect x="24" y="24" width="8" height="8" rx="1.5" fill="none" stroke="{col}" stroke-width="1.6"/>'
+        '<rect x="36" y="24" width="8" height="8" rx="1.5" fill="none" stroke="{col}" stroke-width="1.6"/>'
+        '<rect x="24" y="36" width="8" height="8" rx="1.5" fill="none" stroke="{col}" stroke-width="1.6"/>'
+        '<rect x="36" y="36" width="8" height="8" rx="1.5" fill="none" stroke="{col}" stroke-width="1.6"/>'
+    )
+    icon_notes = (
+        '<path d="M26 22 H37 L42 27 V45 H26 Z" fill="none" stroke="{col}" stroke-width="1.8" stroke-linejoin="round"/>'
+        '<path d="M37 22 V27 H42 M30 33 H38 M30 38 H36" fill="none" stroke="{col}" stroke-width="1.5" stroke-linecap="round"/>'
+    )
     items = [
-        ("plt-portfolio.svg", "PLT // PORTFOLIO", "jmp [got.hexpharoah_dev]",  "0x400510", STR, icon_portfolio),
-        ("plt-blog.svg",      "PLT // WRITEUPS",  "jmp [got.hexpharoah_info]", "0x400520", CFG, icon_blog),
-        ("plt-linkedin.svg",  "PLT // LINKEDIN",  "jmp [got.linkedin_in]",     "0x400530", OP,  icon_linkedin),
-        ("plt-github.svg",    "PLT // GITHUB",    "jmp [got.pharoah01]",       "0x400540", SYM, icon_github),
+        ("plt-portfolio.svg", "PLT // PORTFOLIO", "jmp [got.hexpharoah_dev]", "0x400510", STR, icon_portfolio),
+        ("plt-exhibits.svg",  "PLT // EXHIBITS",  "jmp [got.dev_exhibits]",   "0x400520", SYM, icon_exhibits),
+        ("plt-reports.svg",   "PLT // REPORTS",   "jmp [got.dev_reports]",    "0x400530", JMP, icon_blog),
+        ("plt-notes.svg",     "PLT // NOTES",     "jmp [got.dev_notes]",      "0x400540", CFG, icon_notes),
+        ("plt-linkedin.svg",  "PLT // LINKEDIN",  "jmp [got.linkedin_in]",    "0x400550", OP,  icon_linkedin),
+        ("plt-github.svg",    "PLT // GITHUB",    "jmp [got.pharoah01]",      "0x400560", SYM, icon_github),
     ]
     w, h = 436, 68
     for name, lab, sub, addr, col, ic in items:

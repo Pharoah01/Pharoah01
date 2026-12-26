@@ -35,6 +35,8 @@
 </p>
 
 </details>
+
+<sub>full project archive → <a href="https://hexpharoah.dev/exhibits"><code>hexpharoah.dev/exhibits</code></a></sub>
 </div>
 
 <!-- CALLGRAPH:END -->
@@ -48,7 +50,9 @@
 <br>
 
 <p align="center">
-  <a href="https://hexpharoah.dev"><img src="assets/re/plt-portfolio.svg" width="48%" alt="PLT Portfolio: hexpharoah.dev"></a>&nbsp;&nbsp;<a href="https://hexpharoah.info/posts/"><img src="assets/re/plt-blog.svg" width="48%" alt="PLT Writeups: hexpharoah.info"></a>
+  <a href="https://hexpharoah.dev"><img src="assets/re/plt-portfolio.svg" width="48%" alt="PLT Portfolio: hexpharoah.dev"></a>&nbsp;&nbsp;<a href="https://hexpharoah.dev/exhibits"><img src="assets/re/plt-exhibits.svg" width="48%" alt="PLT Exhibits: hexpharoah.dev/exhibits"></a>
+  <br>
+  <a href="https://hexpharoah.dev/reports"><img src="assets/re/plt-reports.svg" width="48%" alt="PLT Reports: hexpharoah.dev/reports"></a>&nbsp;&nbsp;<a href="https://hexpharoah.dev/notes"><img src="assets/re/plt-notes.svg" width="48%" alt="PLT Notes: hexpharoah.dev/notes"></a>
   <br>
   <a href="https://www.linkedin.com/in/elavarasan-t-a5971b2a5"><img src="assets/re/plt-linkedin.svg" width="48%" alt="PLT LinkedIn: open a secure channel"></a>&nbsp;&nbsp;<a href="https://github.com/Pharoah01"><img src="assets/re/plt-github.svg" width="48%" alt="PLT GitHub: Pharoah01"></a>
 </p>
