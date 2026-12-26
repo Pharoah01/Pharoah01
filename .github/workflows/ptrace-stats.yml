@@ -1,0 +1,44 @@
+name: Update ptrace Telemetry SVGs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - stats.py
+      - .github/workflows/ptrace-stats.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate cyber-RE telemetry SVGs
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python3 stats.py
+
+      - name: Commit updated SVGs if changed
+        run: |
+          if git diff --quiet assets/re/ptrace-*.svg; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/re/ptrace-streak.svg assets/re/ptrace-stats.svg assets/re/ptrace-langs.svg
+          git commit -m "chore(ptrace): refresh telemetry SVGs"
+          git push

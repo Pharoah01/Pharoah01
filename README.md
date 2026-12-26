@@ -60,12 +60,11 @@
 <br>
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-ptrace-light.svg"><img src="assets/re/sec-ptrace.svg" width="100%" alt="0x05 ptrace: Telemetry"></picture>
 
-<img src="https://streak-stats.demolab.com/?user=Pharoah01&hide_border=false&border_radius=6&background=06090e&ring=ff2e63&fire=fbbf24&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=00ff9c&sideLabels=5c6f84&dates=5c6f84&stroke=1e2d3f&border=1e2d3f" width="64%" alt="Contribution streak">
+<img src="assets/re/ptrace-streak.svg" width="100%" alt="Contribution streak telemetry">
 
-<br>
-
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&hide_border=false&border_color=1e2d3f&border_radius=6&include_all_commits=true&count_private=true&bg_color=06090e&title_color=38bdf8&text_color=e6edf3&icon_color=00ff9c" alt="GitHub stats">
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&hide_border=false&border_color=1e2d3f&border_radius=6&bg_color=06090e&title_color=38bdf8&text_color=e6edf3" alt="Top languages">
+<p align="center">
+  <img src="assets/re/ptrace-stats.svg" width="48%" alt="GitHub stats telemetry">&nbsp;&nbsp;<img src="assets/re/ptrace-langs.svg" width="48%" alt="Top languages distribution">
+</p>
 
 <br><br>
 

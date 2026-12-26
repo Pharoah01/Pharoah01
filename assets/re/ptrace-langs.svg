@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="226" viewBox="0 0 436 226" role="img" aria-label="Top languages for Pharoah01.">
+<defs><pattern id="plcrt" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.24"/></pattern><clipPath id="plclip"><path d="M10 0 H426 L436 10 V216 L426 226 H10 L0 216 V10 Z"/></clipPath><filter id="plglG" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="plglR" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="plglB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+<g clip-path="url(#plclip)"><rect width="436" height="226" fill="#0b1119"/><rect width="436" height="226" fill="url(#plcrt)"/>
+<rect x="0" y="0" width="436" height="34" fill="#111b27"/><rect x="0" y="34" width="436" height="1" fill="#1e2d3f"/>
+<rect x="0" y="0" width="5" height="34" fill="#00ff9c"/>
+<text x="16" y="21.5" font-size="11.5" font-weight="700" fill="#00ff9c" letter-spacing="1.4">SYMTAB // LANG_DIST</text>
+<text x="422" y="21" font-size="9.5" fill="#5c6f84" text-anchor="end">WAIT</text>
+<rect x="18" y="50" width="400" height="14" rx="2" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="20" y="52" width="120" height="10" rx="1" fill="#1e2d3f"/>
+<text x="218" y="122" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle" letter-spacing="1.2">AWAITING FIRST PTRACE RUN</text>
+<text x="218" y="144" font-size="10" fill="#5c6f84" text-anchor="middle">trigger .github/workflows/ptrace-stats.yml</text>
+<text x="218" y="162" font-size="10" fill="#38bdf8" text-anchor="middle">to pull live repository language bytes</text>
+<text x="18" y="210" font-size="9" fill="#5c6f84" letter-spacing="0.8">NON-FORK OWNED REPOS · AUTO-SYNC 6H</text>
+<rect x="0" y="35" width="436" height="2" fill="#c084fc" opacity="0.1"><animate attributeName="y" values="35;222;35" dur="6.2s" repeatCount="indefinite"/></rect>
+</g><path d="M10 0 H426 L436 10 V216 L426 226 H10 L0 216 V10 Z" fill="none" stroke="#00ff9c" stroke-opacity="0.5" stroke-width="1.2"/>
+</svg>

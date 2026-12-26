@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="226" viewBox="0 0 436 226" role="img" aria-label="GitHub stats for Pharoah01: rank —.">
+<defs><pattern id="pgcrt" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.24"/></pattern><clipPath id="pgclip"><path d="M10 0 H426 L436 10 V216 L426 226 H10 L0 216 V10 Z"/></clipPath><filter id="pgglG" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pgglR" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pgglB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+<g clip-path="url(#pgclip)"><rect width="436" height="226" fill="#0b1119"/><rect width="436" height="226" fill="url(#pgcrt)"/>
+<rect x="0" y="0" width="436" height="34" fill="#111b27"/><rect x="0" y="34" width="436" height="1" fill="#1e2d3f"/>
+<rect x="0" y="0" width="5" height="34" fill="#38bdf8"/>
+<text x="16" y="21.5" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="1.4">PTRACE // GIT_STATS</text>
+<text x="422" y="21" font-size="9.5" fill="#5c6f84" text-anchor="end">@Pharoah01</text>
+<circle cx="20" cy="58" r="2.6" fill="#fbbf24"/>
+<text x="32" y="62" font-size="11" fill="#5c6f84" letter-spacing="0.8">STARS_EARNED</text>
+<text x="272" y="62" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="end">—</text>
+<line x1="18" y1="69" x2="272" y2="69" stroke="#1e2d3f" stroke-opacity="0.5"/>
+<circle cx="20" cy="83" r="2.6" fill="#00ff9c"/>
+<text x="32" y="87" font-size="11" fill="#5c6f84" letter-spacing="0.8">COMMITS (1Y)</text>
+<text x="272" y="87" font-size="13" font-weight="700" fill="#00ff9c" text-anchor="end">—</text>
+<line x1="18" y1="94" x2="272" y2="94" stroke="#1e2d3f" stroke-opacity="0.5"/>
+<circle cx="20" cy="108" r="2.6" fill="#38bdf8"/>
+<text x="32" y="112" font-size="11" fill="#5c6f84" letter-spacing="0.8">PULL_REQS</text>
+<text x="272" y="112" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="end">—</text>
+<line x1="18" y1="119" x2="272" y2="119" stroke="#1e2d3f" stroke-opacity="0.5"/>
+<circle cx="20" cy="133" r="2.6" fill="#c084fc"/>
+<text x="32" y="137" font-size="11" fill="#5c6f84" letter-spacing="0.8">ISSUES</text>
+<text x="272" y="137" font-size="13" font-weight="700" fill="#c084fc" text-anchor="end">—</text>
+<line x1="18" y1="144" x2="272" y2="144" stroke="#1e2d3f" stroke-opacity="0.5"/>
+<circle cx="20" cy="158" r="2.6" fill="#e6edf3"/>
+<text x="32" y="162" font-size="11" fill="#5c6f84" letter-spacing="0.8">REPOS_HIT</text>
+<text x="272" y="162" font-size="13" font-weight="700" fill="#e6edf3" text-anchor="end">—</text>
+<line x1="18" y1="169" x2="272" y2="169" stroke="#1e2d3f" stroke-opacity="0.5"/>
+<circle cx="20" cy="183" r="2.6" fill="#e6edf3"/>
+<text x="32" y="187" font-size="11" fill="#5c6f84" letter-spacing="0.8">FOLLOWERS</text>
+<text x="272" y="187" font-size="13" font-weight="700" fill="#e6edf3" text-anchor="end">—</text>
+<circle cx="356" cy="122" r="46" fill="#06090e" stroke="#1e2d3f" stroke-width="6"/>
+<circle cx="356" cy="122" r="46" fill="none" stroke="#ff2e63" stroke-width="6" stroke-dasharray="72.3 289.0" stroke-linecap="round" filter="url(#pgglR)" transform="rotate(-90 356 122)"/>
+<text x="356" y="131" font-size="26" font-weight="700" fill="#00ff9c" text-anchor="middle" filter="url(#pgglG)">—</text>
+<text x="356" y="148" font-size="8.5" fill="#5c6f84" text-anchor="middle" letter-spacing="1.2">RANK</text>
+<text x="356" y="196" font-size="9" fill="#5c6f84" text-anchor="middle" letter-spacing="1">PENDING SYNC</text>
+<rect x="0" y="35" width="436" height="2" fill="#00ff9c" opacity="0.1"><animate attributeName="y" values="35;222;35" dur="5.5s" repeatCount="indefinite"/></rect>
+</g><path d="M10 0 H426 L436 10 V216 L426 226 H10 L0 216 V10 Z" fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.2"/>
+</svg>
