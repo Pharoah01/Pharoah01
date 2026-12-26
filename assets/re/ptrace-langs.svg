@@ -6,12 +6,44 @@
 <rect x="0" y="0" width="436" height="34" fill="#111b27"/><rect x="0" y="34" width="436" height="1" fill="#1e2d3f"/>
 <rect x="0" y="0" width="5" height="34" fill="#00ff9c"/>
 <text x="16" y="21.5" font-size="11.5" font-weight="700" fill="#00ff9c" letter-spacing="1.4">SYMTAB // LANG_DIST</text>
-<text x="422" y="21" font-size="9.5" fill="#5c6f84" text-anchor="end">WAIT</text>
+<text x="422" y="21" font-size="9.5" fill="#5c6f84" text-anchor="end">6567 KB</text>
 <rect x="18" y="50" width="400" height="14" rx="2" fill="#06090e" stroke="#1e2d3f"/>
-<rect x="20" y="52" width="120" height="10" rx="1" fill="#1e2d3f"/>
-<text x="218" y="122" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle" letter-spacing="1.2">AWAITING FIRST PTRACE RUN</text>
-<text x="218" y="144" font-size="10" fill="#5c6f84" text-anchor="middle">trigger .github/workflows/ptrace-stats.yml</text>
-<text x="218" y="162" font-size="10" fill="#38bdf8" text-anchor="middle">to pull live repository language bytes</text>
+<rect x="18.0" y="50" width="113.6" height="14" fill="#00ff9c"/>
+<rect x="131.6" y="50" width="102.0" height="14" fill="#38bdf8"/>
+<rect x="233.5" y="50" width="95.6" height="14" fill="#fbbf24"/>
+<rect x="329.2" y="50" width="67.7" height="14" fill="#ff2e63"/>
+<rect x="396.9" y="50" width="7.6" height="14" fill="#c084fc"/>
+<rect x="404.4" y="50" width="5.7" height="14" fill="#2dd4bf"/>
+<circle cx="23" cy="86" r="3.2" fill="#00ff9c"/>
+<text x="33" y="90" font-size="11.5" font-weight="700" fill="#e6edf3">JavaScript</text>
+<text x="204" y="90" font-size="11" font-weight="700" fill="#00ff9c" text-anchor="end">28.4%</text>
+<rect x="18" y="97" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="18" y="97" width="52" height="6" rx="1" fill="#00ff9c"/>
+<circle cx="229" cy="86" r="3.2" fill="#38bdf8"/>
+<text x="239" y="90" font-size="11.5" font-weight="700" fill="#e6edf3">C#</text>
+<text x="410" y="90" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="end">25.5%</text>
+<rect x="224" y="97" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="224" y="97" width="47" height="6" rx="1" fill="#38bdf8"/>
+<circle cx="23" cy="126" r="3.2" fill="#fbbf24"/>
+<text x="33" y="130" font-size="11.5" font-weight="700" fill="#e6edf3">TypeScript</text>
+<text x="204" y="130" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="end">23.9%</text>
+<rect x="18" y="137" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="18" y="137" width="44" height="6" rx="1" fill="#fbbf24"/>
+<circle cx="229" cy="126" r="3.2" fill="#ff2e63"/>
+<text x="239" y="130" font-size="11.5" font-weight="700" fill="#e6edf3">Python</text>
+<text x="410" y="130" font-size="11" font-weight="700" fill="#ff2e63" text-anchor="end">16.9%</text>
+<rect x="224" y="137" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="224" y="137" width="31" height="6" rx="1" fill="#ff2e63"/>
+<circle cx="23" cy="166" r="3.2" fill="#c084fc"/>
+<text x="33" y="170" font-size="11.5" font-weight="700" fill="#e6edf3">Astro</text>
+<text x="204" y="170" font-size="11" font-weight="700" fill="#c084fc" text-anchor="end">1.9%</text>
+<rect x="18" y="177" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="18" y="177" width="3" height="6" rx="1" fill="#c084fc"/>
+<circle cx="229" cy="166" r="3.2" fill="#2dd4bf"/>
+<text x="239" y="170" font-size="11.5" font-weight="700" fill="#e6edf3">CSS</text>
+<text x="410" y="170" font-size="11" font-weight="700" fill="#2dd4bf" text-anchor="end">1.4%</text>
+<rect x="224" y="177" width="186" height="6" rx="1" fill="#06090e" stroke="#1e2d3f"/>
+<rect x="224" y="177" width="3" height="6" rx="1" fill="#2dd4bf"/>
 <text x="18" y="210" font-size="9" fill="#5c6f84" letter-spacing="0.8">NON-FORK OWNED REPOS · AUTO-SYNC 6H</text>
 <rect x="0" y="35" width="436" height="2" fill="#c084fc" opacity="0.1"><animate attributeName="y" values="35;222;35" dur="6.2s" repeatCount="indefinite"/></rect>
 </g><path d="M10 0 H426 L436 10 V216 L426 226 H10 L0 216 V10 Z" fill="none" stroke="#00ff9c" stroke-opacity="0.5" stroke-width="1.2"/>
