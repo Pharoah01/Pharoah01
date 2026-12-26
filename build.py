@@ -1,85 +1,112 @@
 #!/usr/bin/env python3
 """
-HexPh4r40h — forensic case-file profile generator.
+HexPh4r40h — Cyber Reverse Engineering (ELF64 Workbench) profile generator.
 
-Run:  python3 build.py
-Output: assets/forensic/*.svg   (commit these together with README.md)
+Run:    python3 build.py
+Output: assets/re/*.svg   (commit these together with README.md)
 
-Edit the CONFIG block below (skills, projects, interview, credits), re-run, push.
+Edit the CONFIG block below (symbols, callgraph, pseudocode, dtors), re-run, push.
 """
 import os
 import random
 import textwrap
 from xml.sax.saxutils import escape as _esc
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "forensic")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "re")
 os.makedirs(OUT, exist_ok=True)
 
 # ───────────────────────────── CONFIG ─────────────────────────────
 
-# Clearance levels (tier list) — Security Engineering, DevOps & Full-Stack
-SKILLS = [
-    (5, "SECURITY & RE", ["Python", "OWASP / VAPT", "Ghidra", "Binary Ninja", "Binary Pwn"]),
-    (4, "CLOUD & OPS",   ["Docker / K8s", "AWS EC2", "Nginx / Traefik", "Linux / Bash", "Prometheus"]),
-    (3, "FULL-STACK",    ["FastAPI", "Node.js / TS", "Django / DRF", "React", "PostgreSQL / Redis"]),
-    (2, "NET & WIRELESS",["Wireshark", "Nmap", "802.11 / WIDPS", "Raspberry Pi 5", "JWT / RBAC"]),
+# Symbol table / Dynamic imports (lvl, vaddr, bind, symtype, section, entropy, [symbols])
+SYMTAB = [
+    (5, "0x00402000", "GLOBAL", "FUNC", ".sec_re", "H:6.84", ["Python", "OWASP/VAPT", "Ghidra", "Binary Ninja", "Binary Pwn"]),
+    (4, "0x00403000", "GLOBAL", "FUNC", ".devops", "H:5.92", ["Docker/K8s", "AWS EC2", "Nginx/Traefik", "Linux/Bash", "Prometheus"]),
+    (3, "0x00404000", "GLOBAL", "OBJ",  ".webapi", "H:5.18", ["FastAPI", "Node.js/TS", "Django/DRF", "React", "Postgres/Redis"]),
+    (2, "0x00405000", "WEAK",   "FUNC", ".net_rf", "H:6.41", ["Wireshark", "Nmap", "802.11/WIDPS", "RPi 5", "JWT/RBAC"]),
 ]
 
-# Exhibits (real projects & operations)
-# (title, description, [tags], status)   status: SOLVED | ACTIVE | DEPLOYED | CLASSIFIED
-PROJECTS = [
-    ("Saptara // VAPT Suite",
-     "4-service FastAPI microservices scanner covering 17 OWASP Top 10 vectors & multi-step exploits.",
-     ["FastAPI", "Docker", "OWASP"], "DEPLOYED"),
-    ("WIDPS // 802.11 IDS",
-     "Real-time wireless IDS on Raspberry Pi 5 detecting deauth floods, evil twin & karma attacks.",
-     ["802.11", "RPi 5", "React"], "ACTIVE"),
-    ("HackThePlanet // Ops",
-     "Hackathon platform for 500+ users with QR ticketing, SSE dashboards, 4-tier RBAC & WAF.",
-     ["Node.js", "Redis", "AWS EC2"], "SOLVED"),
-    ("MisfitBattle // Arena",
-     "Full-stack CSS competition engine with live leaderboard, rate limiting & GeoIP blocking.",
-     ["Django", "React", "Nginx"], "SOLVED"),
-    ("OWASP Sathyabama Ops",
-     "Led workshops for 250+ students; deployed CTF infra via Kubernetes, K3s, Traefik & Docker.",
-     ["K3s", "Traefik", "CTF Ops"], "ACTIVE"),
-    ("Op 0x06 // [REDACTED]",
-     "Ongoing reverse engineering & offensive tooling research. Clearance verification pending.",
-     ["Ghidra", "BinNinja", "Pwn"], "CLASSIFIED"),
+# Callgraph / Subroutine basic blocks
+# (vaddr, signature, opcode_preview, description, [tags], status, xrefs, size_hex)
+# status: EXPORTED | HOOKED | RET 0 | LOOP | PACKED
+FUNCTIONS = [
+    ("0x401200", "sym.saptara()",       "55 48 89 e5 48 83 ec 30 e8",
+     "4-service FastAPI VAPT scanner covering 17 OWASP Top 10 vectors & multi-step exploits.",
+     ["FastAPI", "Docker", "OWASP"], "EXPORTED", 14, "0x1a40"),
+    ("0x401480", "sym.widps()",         "f3 0f 1e fa 41 57 41 56 41",
+     "Real-time 802.11 IDS on Raspberry Pi 5 detecting deauth floods, evil twin & karma.",
+     ["802.11", "RPi 5", "React"], "HOOKED", 9, "0x0f80"),
+    ("0x401700", "sym.hacktheplanet()", "55 48 89 e5 41 55 41 54 53",
+     "Hackathon ops platform (500+ users): QR ticketing, SSE dashboards, 4-tier RBAC & WAF.",
+     ["Node.js", "Redis", "AWS"], "RET 0", 21, "0x2310"),
+    ("0x401960", "sym.misfitbattle()",  "48 89 5c 24 08 48 89 74 24",
+     "Full-stack CSS competition engine with live leaderboard, rate limits & GeoIP filter.",
+     ["Django", "React", "Nginx"], "RET 0", 7, "0x11c0"),
+    ("0x401bc0", "sym.owasp_ops()",     "55 48 89 e5 e8 b2 fe ff ff",
+     "Led workshops for 250+ students; deployed CTF infra on K8s, K3s, Traefik & Docker.",
+     ["K3s", "Traefik", "CTF"], "LOOP", 12, "0x0d20"),
+    ("0x401e40", "sub_401e40()",        "30 37 48 ff c1 48 83 f9 1b",
+     "Packed reverse engineering & offensive tooling research. Key material redacted.",
+     ["Ghidra", "BinNinja", "0xCC"], "PACKED", 1, "0x0???"),
 ]
 
-# Interview transcript (timestamp, Q, A)
-INTERVIEW = [
-    ("00:04.12", "What do you hide inside encrypted network streams?", "Real flags. And decoys. Just to see who finds them."),
-    ("00:11.84", "How long do your challenges usually hold people?",   "Days. I enjoy every second of it."),
-    ("00:19.03", "Why do you break & build systems?",                "Break code to harden it. Ship platforms that survive."),
+# Footer .fini_array destructor entries (dtor_idx, role, value)
+DTORS = [
+    ("__dtor_00", "SUBJECT",        "Elavarasan Thandapani (HexPh4r40h)"),
+    ("__dtor_01", "DIRECTIVE",      "Security Eng · DevOps · Reverse Eng"),
+    ("__dtor_02", "PORTFOLIO",      "hexpharoah.dev"),
+    ("__dtor_03", "ARSENAL",        "Ghidra · Binary Ninja · Wireshark · Nmap"),
+    ("__dtor_04", "INFRASTRUCTURE", "Docker · K8s · K3s · AWS EC2 · Traefik"),
+    ("__dtor_05", "LEADERSHIP",     "OWASP Sathyabama Student Chapter (Lead)"),
+    ("__dtor_06", "ANTI_ANALYSIS",  "ptrace(PTRACE_TRACEME) · decoys · XOR 0x37"),
+    ("__dtor_07", "PROCESS_STATE",  "STILL_RESIDENT // PID 1337"),
 ]
 
-# End credits (role, name)
-CREDITS = [
-    ("SUBJECT",               "Elavarasan Thandapani (HexPh4r40h)"),
-    ("PRIMARY DIRECTIVE",     "Security Engineering · DevOps · Reverse Engineering"),
-    ("PORTFOLIO",             "hexpharoah.dev"),
-    ("DISASSEMBLY",           "Ghidra · Binary Ninja · Wireshark · Nmap"),
-    ("INFRASTRUCTURE",        "Docker · Kubernetes · K3s · AWS EC2 · Traefik"),
-    ("CHAPTER LEADERSHIP",    "OWASP Sathyabama Student Chapter (Lead)"),
-    ("CHALLENGE DESIGN",      "Real flags. Decoy flags."),
-    ("SPECIAL THANKS",        "Every team stumped for days"),
-    ("CASE STATUS",           "OPEN"),
-]
+# ───────────────────────────── CYBER-RE PALETTE ─────────────────────────────
+BG    = "#06090e"   # deep obsidian canvas
+PANEL = "#0b1119"   # elevated cyber panel
+BAR   = "#111b27"   # header / tab bar
+LINE  = "#1e2d3f"   # razor borders & grid
+ADDR  = "#5c6f84"   # virtual addresses & muted telemetry
+SYM   = "#00ff9c"   # electric phosphor mint (symbols, regs, active)
+OP    = "#38bdf8"   # sharp cyber cyan (opcodes, mnemonics)
+STR   = "#fbbf24"   # cyber amber (.rodata strings, sections)
+JMP   = "#ff2e63"   # neon crimson (0xCC / INT3, breakpoints, threats)
+CFG   = "#c084fc"   # cyber violet (comments, keywords, anti-debug)
+TEXT  = "#e6edf3"   # crisp foreground
 
-# ───────────────────────────── PALETTE ─────────────────────────────
-BG = "#0b0f14"
-PANEL = "#111923"
-PANEL_ALT = "#0f1620"
-LINE = "#263241"
-GREEN = "#39ff88"
-RED = "#ff4d4d"
-MANILA = "#c9a227"
-TEXT = "#e6edf3"
-DIM = "#7d8590"
-CYAN = "#58c4ff"
-ORANGE = "#ff7a59"
+# ───────────────────────────── SHARED SVG DEFS ─────────────────────────────
+def cyber_defs(w, h):
+    """Subtle CRT scanlines + razor neon glow filters."""
+    return (
+        f'<pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse">'
+        f'<rect width="4" height="1" fill="#000" fill-opacity="0.24"/></pattern>'
+        f'<pattern id="hexgrid" width="28" height="28" patternUnits="userSpaceOnUse">'
+        f'<path d="M28 0H0V28" fill="none" stroke="#101b29" stroke-width="1"/></pattern>'
+        f'<filter id="glowG" x="-25%" y="-25%" width="150%" height="150%">'
+        f'<feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        f'<filter id="glowR" x="-25%" y="-25%" width="150%" height="150%">'
+        f'<feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        f'<filter id="glowB" x="-25%" y="-25%" width="150%" height="150%">'
+        f'<feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    )
+
+
+def chamfer(w, h, cut=14):
+    """Chamfered cyber-panel polygon path."""
+    return f"M{cut} 0 H{w - cut} L{w} {cut} V{h - cut} L{w - cut} {h} H{cut} L0 {h - cut} V{cut} Z"
+
+
+def corner_ticks(w, h, col, inset=8, size=10, sw=1.4, x0=0, y0=0):
+    x1, y1 = x0 + inset, y0 + inset
+    x2, y2 = x0 + w - inset, y0 + h - inset
+    return (
+        f'<path d="M{x1} {y1 + size} V{y1} H{x1 + size} '
+        f'M{x2 - size} {y1} H{x2} V{y1 + size} '
+        f'M{x2} {y2 - size} V{y2} H{x2 - size} '
+        f'M{x1 + size} {y2} H{x1} V{y2 - size}" '
+        f'fill="none" stroke="{col}" stroke-width="{sw}" stroke-opacity="0.75"/>'
+    )
+
 
 # ───────────────────────────── HELPERS ─────────────────────────────
 _uid = [0]
@@ -109,7 +136,7 @@ def write(name, w, h, body, label, defs="", css=""):
 
 
 def reveal_once(x, y, w, h, delay, dur):
-    """One-shot left-to-right reveal clip that freezes visible (never disappears)."""
+    """One-shot left-to-right reveal clip that freezes visible."""
     cid = uid("rv")
     d = (
         f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="0" height="{h}">'
@@ -123,548 +150,678 @@ def fade_in_once(delay, dur=0.35):
     return f'<animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="{dur:.2f}s" fill="freeze"/>'
 
 
-# ───────────────────────────── HERO DOSSIER ─────────────────────────────
+# ───────────────────────────── HERO: ELF64 CYBER HEADER ─────────────────────────────
 def hero():
+    w, h = 900, 356
     defs = (
-        '<pattern id="hgrid" width="30" height="30" patternUnits="userSpaceOnUse">'
-        '<path d="M30 0H0V30" fill="none" stroke="#16202c" stroke-width="1"/></pattern>'
-        '<clipPath id="hframe"><rect width="900" height="336" rx="12"/></clipPath>'
-        '<clipPath id="hphoto"><rect x="0" y="0" width="172" height="142"/></clipPath>'
-        '<clipPath id="hticker"><rect x="0" y="302" width="900" height="34"/></clipPath>'
+        cyber_defs(w, h)
+        + f'<clipPath id="hframe"><path d="{chamfer(w, h, 14)}"/></clipPath>'
+        + f'<clipPath id="hticker"><rect x="0" y="322" width="900" height="34"/></clipPath>'
+        + f'<pattern id="hazard" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        + f'<rect width="5" height="12" fill="{JMP}" fill-opacity="0.32"/></pattern>'
     )
-    cT, dT = reveal_once(44, 68, 610, 56, 0.15, 0.65)
-    c1, d1 = reveal_once(44, 134, 610, 26, 0.45, 0.45)
-    c2, d2 = reveal_once(44, 162, 610, 26, 0.70, 0.55)
-    c3, d3 = reveal_once(44, 190, 610, 26, 0.95, 0.55)
-    c4, d4 = reveal_once(44, 218, 610, 26, 1.20, 0.55)
+    cT, dT = reveal_once(38, 66, 610, 58, 0.10, 0.55)
+    c1, d1 = reveal_once(38, 136, 610, 24, 0.36, 0.40)
+    c2, d2 = reveal_once(38, 162, 610, 24, 0.56, 0.45)
+    c3, d3 = reveal_once(38, 188, 610, 24, 0.76, 0.45)
+    c4, d4 = reveal_once(38, 214, 610, 24, 0.96, 0.45)
     defs += dT + d1 + d2 + d3 + d4
 
-    hex_chunk = "48 65 78 50 68 34 72 34 30 68   "
-    hex_str = hex_chunk * 10
+    op_chunk = "f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  "
+    op_str = op_chunk * 6
+
+    # Memory map segments + tiny entropy bars
+    segs = [
+        (".text",   "0x401000", "r-x", OP,  23, 0.62),
+        (".rodata", "0x402000", "r--", STR, 20, 0.48),
+        (".symtab", "0x403000", "r--", SYM, 21, 0.54),
+        (".data",   "0x404000", "rw-", CFG, 19, 0.44),
+        (".got",    "0x405000", "rw-", OP,  18, 0.58),
+        (".secret", "0x406000", "r-?", JMP, 22, 0.94),
+    ]
+    mem_svg = []
+    my = 28
+    for sname, saddr, sperm, scol, sh, ent in segs:
+        ew = int(ent * 34)
+        mem_svg.append(
+            f'<rect x="10" y="{my}" width="194" height="{sh}" rx="2" fill="{BG}" stroke="{scol}" stroke-opacity="0.65"/>'
+            f'<rect x="10" y="{my}" width="3.5" height="{sh}" fill="{scol}"/>'
+            f'<text x="20" y="{my + sh / 2 + 3.5:.1f}" font-size="10" font-weight="700" fill="{scol}">{sname}</text>'
+            f'<text x="155" y="{my + sh / 2 + 3.2:.1f}" font-size="9" fill="{ADDR}" text-anchor="end">{saddr} {sperm}</text>'
+            f'<rect x="162" y="{my + sh / 2 - 2.5:.1f}" width="34" height="5" rx="1" fill="{LINE}"/>'
+            f'<rect x="162" y="{my + sh / 2 - 2.5:.1f}" width="{ew}" height="5" rx="1" fill="{scol}"/>'
+        )
+        my += sh + 5
+
+    # Checksec strip
+    checks = [
+        ("RELRO",  "FULL",     SYM),
+        ("CANARY", "OK",       SYM),
+        ("NX",     "ON",       OP),
+        ("PIE",    "ON",       OP),
+        ("ASLR",   "2",        CFG),
+        ("STRIP",  "NO",       STR),
+    ]
+    ck_svg = []
+    cx = 42
+    for ck_k, ck_v, ck_col in checks:
+        cw = int((len(ck_k) + len(ck_v) + 1) * 6.8 + 20)
+        ck_svg.append(
+            f'<rect x="{cx}" y="260" width="{cw}" height="24" rx="3" fill="{BAR}" stroke="{ck_col}" stroke-opacity="0.45"/>'
+            f'<text x="{cx + 9}" y="275.5" font-size="10" font-weight="700" fill="{ADDR}">{ck_k}:</text>'
+            f'<text x="{cx + 9 + len(ck_k) * 6.6 + 6:.0f}" y="275.5" font-size="10" font-weight="700" fill="{ck_col}">{ck_v}</text>'
+        )
+        cx += cw + 7
 
     body = f"""
 <g clip-path="url(#hframe)">
-  <rect width="900" height="336" fill="{BG}"/>
-  <rect width="900" height="336" fill="url(#hgrid)"/>
+  <rect width="{w}" height="{h}" fill="{BG}"/>
+  <rect width="{w}" height="{h}" fill="url(#hexgrid)"/>
+  <rect width="{w}" height="{h}" fill="url(#crt)"/>
 
-  <!-- corner registration marks -->
-  <path d="M14 48 H26 M14 48 V60 M886 48 H874 M886 48 V60 M14 290 H26 M14 290 V278 M886 290 H874 M886 290 V278"
-        stroke="{LINE}" stroke-width="1.2" fill="none"/>
-
-  <!-- manila folder tab -->
-  <rect x="0" y="30" width="900" height="4" fill="{MANILA}"/>
-  <path d="M24 30 V6 Q24 0 30 0 H306 Q312 0 315 6 L328 30 Z" fill="{MANILA}"/>
-  <text x="40" y="20" font-size="13" font-weight="700" fill="#1a1405" letter-spacing="1.5">CASE FILE // No. 0x50483430</text>
-
-  <!-- top-right telemetry & REC -->
-  <text x="780" y="20" font-size="11" fill="{DIM}" text-anchor="end" letter-spacing="1.5">UNIT: SEC-ENG · DEVOPS</text>
-  <circle cx="808" cy="16" r="5" fill="{RED}">
-    <animate attributeName="opacity" values="1;0.15;1" dur="1.2s" repeatCount="indefinite"/>
+  <!-- top loader bar + hazard corner -->
+  <rect x="0" y="0" width="900" height="32" fill="{BAR}"/>
+  <rect x="0" y="0" width="44" height="32" fill="url(#hazard)"/>
+  <rect x="0" y="32" width="900" height="1.5" fill="{LINE}"/>
+  <rect x="0" y="32" width="170" height="1.5" fill="{OP}" filter="url(#glowB)"/>
+  <text x="54" y="20" font-size="11.5" font-weight="700" fill="{STR}" letter-spacing="1.2">7f 45 4c 46</text>
+  <text x="154" y="20" font-size="11" fill="{ADDR}" letter-spacing="0.9">| ELF64 · x86-64 / ARM64 · PIE · ENTRY: <tspan fill="{SYM}">0x00401000</tspan></text>
+  <circle cx="702" cy="16" r="4.5" fill="{JMP}" filter="url(#glowR)">
+    <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
   </circle>
-  <text x="820" y="20" font-size="12" font-weight="700" fill="{RED}" letter-spacing="2">REC</text>
+  <text x="714" y="20" font-size="10.5" font-weight="700" fill="{JMP}" letter-spacing="1.4" filter="url(#glowR)">INT3 · GDB ATTACHED</text>
+
+  <!-- razor corner reticles -->
+  {corner_ticks(900, 320, SYM, inset=12, size=12, sw=1.3)}
 
   <!-- heading -->
-  <text x="48" y="64" font-size="12" fill="{RED}" letter-spacing="3">// SUBJECT DOSSIER · TOP SECRET</text>
+  <text x="42" y="62" font-size="11" fill="{CFG}" letter-spacing="2.2">// ptrace(PTRACE_ATTACH, 1337) :: hexph4r40h.elf</text>
   <g clip-path="url(#{cT})">
-    <text x="46" y="114" font-size="50" font-weight="700" fill="{TEXT}" letter-spacing="5">HEXPH4R40H</text>
+    <text x="40" y="114" font-size="48" font-weight="700" fill="{TEXT}" letter-spacing="3.5" filter="url(#glowB)"><tspan fill="{OP}" font-size="28">sym.</tspan>HEXPH4R40H</text>
   </g>
-  <rect x="48" y="123" width="120" height="2" fill="{GREEN}" opacity="0.7"/>
+  <rect x="42" y="124" width="180" height="2" fill="{SYM}" filter="url(#glowG)"/>
+  <rect x="228" y="124" width="42" height="2" fill="{JMP}" opacity="0.8"/>
 
-  <!-- typed data rows -->
+  <!-- ELF metadata fields -->
   <g clip-path="url(#{c1})">
-    <text x="48" y="152" font-size="14" fill="{DIM}" letter-spacing="1.5">SUBJECT</text>
-    <text x="190" y="152" font-size="16" font-weight="700" fill="{GREEN}">Elavarasan Thandapani (HexPh4r40h)</text>
+    <text x="42" y="152" font-size="12.5" fill="{ADDR}" letter-spacing="1.3">IDENT</text>
+    <text x="144" y="152" font-size="15" font-weight="700" fill="{SYM}">Elavarasan Thandapani</text>
+    <text x="348" y="152" font-size="12" fill="{CFG}">; hexpharoah.dev</text>
   </g>
   <g clip-path="url(#{c2})">
-    <text x="48" y="180" font-size="14" fill="{DIM}" letter-spacing="1.5">ROLE</text>
-    <text x="190" y="180" font-size="16" fill="{TEXT}">Security Engineer · DevOps · Reverse Engineer</text>
+    <text x="42" y="178" font-size="12.5" fill="{ADDR}" letter-spacing="1.3">TYPE</text>
+    <text x="144" y="178" font-size="14.5" fill="{TEXT}">ET_DYN <tspan fill="{STR}">(Offensive Sec · DevOps · RE)</tspan></text>
   </g>
   <g clip-path="url(#{c3})">
-    <text x="48" y="208" font-size="14" fill="{DIM}" letter-spacing="1.5">DISCIPLINE</text>
-    <text x="190" y="208" font-size="16" fill="{TEXT}">Web VAPT · Cloud/K8s · 802.11 Wireless · CTF</text>
+    <text x="42" y="204" font-size="12.5" fill="{ADDR}" letter-spacing="1.3">VECTOR</text>
+    <text x="144" y="204" font-size="14.5" fill="{TEXT}">Web VAPT · BinExploit · Cloud/K8s · 802.11</text>
   </g>
   <g clip-path="url(#{c4})">
-    <text x="48" y="236" font-size="14" fill="{DIM}" letter-spacing="1.5">STATUS</text>
-    <text x="190" y="236" font-size="16" fill="{GREEN}">ACTIVE — breaking systems, shipping platforms</text>
+    <text x="42" y="230" font-size="12.5" fill="{ADDR}" letter-spacing="1.3">EXEC</text>
+    <text x="144" y="230" font-size="14.5" font-weight="700" fill="{SYM}" filter="url(#glowG)">ACTIVE</text>
+    <text x="206" y="230" font-size="14" fill="{TEXT}">— reversing binaries, hardening infra</text>
   </g>
-  <rect x="618" y="222" width="9" height="16" fill="{GREEN}" opacity="0">
-    <animate attributeName="opacity" values="0;0;1;0;1" keyTimes="0;0.1;0.4;0.7;1" begin="1.75s" dur="1.1s" repeatCount="indefinite"/>
+  <rect x="528" y="216" width="8.5" height="16" fill="{SYM}" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;1" keyTimes="0;0.1;0.4;0.7;1" begin="1.45s" dur="1.05s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- micro metadata strip -->
-  <rect x="48" y="256" width="580" height="1" fill="{LINE}"/>
-  <text x="48" y="276" font-size="11" fill="{DIM}" letter-spacing="1.4">PORTFOLIO: hexpharoah.dev · CHENNAI, IN · CLEARANCE: LVL-5</text>
+  <!-- checksec strip -->
+  {"".join(ck_svg)}
+  <text x="42" y="303" font-size="10.5" fill="{ADDR}" letter-spacing="1.3">ORIGIN: CHENNAI, IN · OWASP SATHYABAMA LEAD · SIGTRAP READY</text>
 
-  <!-- subject photo -->
-  <g transform="translate(686 54)">
-    <rect width="172" height="142" fill="{PANEL_ALT}" stroke="{GREEN}" stroke-opacity="0.45"/>
-    <g clip-path="url(#hphoto)">
-      <circle cx="86" cy="58" r="26" fill="#1c2735"/>
-      <path d="M30 142 C30 96 142 96 142 142 Z" fill="#1c2735"/>
-      <rect x="57" y="52" width="58" height="12" fill="#000"/>
-      <text x="86" y="61" font-size="9" font-weight="700" fill="{RED}" text-anchor="middle" letter-spacing="2">REDACTED</text>
-      <rect x="0" y="0" width="172" height="3" fill="{GREEN}" opacity="0.55">
-        <animate attributeName="y" values="0;139;0" dur="3.2s" repeatCount="indefinite"/>
-      </rect>
-      <g>
-        <circle cx="86" cy="71" r="50" fill="none" stroke="{RED}" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.8"/>
-        <animateTransform attributeName="transform" type="rotate" from="0 86 71" to="360 86 71" dur="9s" repeatCount="indefinite"/>
-      </g>
-      <path d="M86 15 V35 M86 107 V127 M20 71 H40 M132 71 H152" stroke="{RED}" stroke-width="1" opacity="0.7"/>
-    </g>
-    <path d="M0 14 V0 H14 M158 0 H172 V14 M172 128 V142 H158 M14 142 H0 V128" fill="none" stroke="{GREEN}" stroke-width="2"/>
-    <text x="86" y="160" font-size="10.5" fill="{DIM}" text-anchor="middle" letter-spacing="1">EXHIBIT 00 · IDENTITY [REDACTED]</text>
+  <!-- right memory map + entropy panel -->
+  <g transform="translate(656 46)">
+    <rect width="214" height="202" rx="6" fill="{PANEL}" stroke="{LINE}"/>
+    <text x="10" y="18" font-size="9.5" font-weight="700" fill="{CFG}" letter-spacing="1.3">VMA MAP // SHANNON H</text>
+    <text x="204" y="18" font-size="9" fill="{JMP}" text-anchor="end">H:7.81</text>
+    {"".join(mem_svg)}
+    <rect x="6" y="28" width="202" height="2" fill="{SYM}" opacity="0.28" filter="url(#glowG)">
+      <animate attributeName="y" values="28;188;28" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
-  <!-- CLASSIFIED stamp -->
-  <g transform="translate(772 254) rotate(-11)">
+  <!-- UNSTRIPPED cyber stamp -->
+  <g transform="translate(763 278) rotate(-6)">
     <g opacity="0">
-      <set attributeName="opacity" to="1" begin="1.45s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="scale" values="2.6;0.94;1" keyTimes="0;0.7;1" dur="0.35s" begin="1.45s" fill="freeze"/>
-      <rect x="-82" y="-20" width="164" height="40" rx="4" fill="{BG}" fill-opacity="0.75" stroke="{RED}" stroke-width="3"/>
-      <rect x="-76" y="-14" width="152" height="28" rx="2" fill="none" stroke="{RED}" stroke-width="1"/>
-      <text x="0" y="8" font-size="22" font-weight="700" fill="{RED}" text-anchor="middle" letter-spacing="4">CLASSIFIED</text>
+      <set attributeName="opacity" to="1" begin="1.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="scale" values="2.5;0.94;1" keyTimes="0;0.7;1" dur="0.3s" begin="1.25s" fill="freeze"/>
+      <rect x="-86" y="-17" width="172" height="34" rx="3" fill="{BG}" fill-opacity="0.88" stroke="{SYM}" stroke-width="2" filter="url(#glowG)"/>
+      <text x="0" y="6" font-size="16.5" font-weight="700" fill="{SYM}" text-anchor="middle" letter-spacing="3">UNSTRIPPED</text>
     </g>
   </g>
 
-  <!-- global scanline -->
-  <rect x="0" y="34" width="900" height="2" fill="{GREEN}" opacity="0.12">
-    <animate attributeName="y" values="34;300;34" dur="6s" repeatCount="indefinite"/>
+  <!-- vertical cyber scanline -->
+  <rect x="0" y="33" width="900" height="2" fill="{OP}" opacity="0.14">
+    <animate attributeName="y" values="33;320;33" dur="6s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- bottom hex ticker -->
-  <rect x="0" y="302" width="900" height="34" fill="{PANEL}"/>
-  <rect x="0" y="302" width="900" height="1" fill="{LINE}"/>
+  <!-- bottom opcode ticker -->
+  <rect x="0" y="322" width="900" height="34" fill="{BAR}"/>
+  <rect x="0" y="322" width="900" height="1" fill="{LINE}"/>
   <g clip-path="url(#hticker)">
     <g>
-      <text x="0" y="324" font-size="13" fill="{GREEN}" opacity="0.8" textLength="2640" lengthAdjust="spacing" xml:space="preserve">{hex_str}</text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-264 0" dur="5s" repeatCount="indefinite"/>
+      <text x="0" y="344" font-size="12.5" fill="{OP}" opacity="0.9" xml:space="preserve">{op_str}</text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-560 0" dur="8.5s" repeatCount="indefinite"/>
     </g>
   </g>
-  <rect x="628" y="303" width="272" height="33" fill="{PANEL}"/>
-  <rect x="628" y="303" width="1" height="33" fill="{LINE}"/>
-  <text x="884" y="324" font-size="11" font-weight="700" fill="{MANILA}" text-anchor="end" letter-spacing="1.5">OPENED 2026 · CLEARANCE LVL-5</text>
+  <rect x="646" y="323" width="254" height="33" fill="{BAR}"/>
+  <rect x="646" y="323" width="1" height="33" fill="{LINE}"/>
+  <text x="884" y="344" font-size="10.5" font-weight="700" fill="{STR}" text-anchor="end" letter-spacing="1.3">BASE 0x400000 · hexpharoah.dev</text>
 </g>
-<rect x="0.5" y="0.5" width="899" height="335" rx="12" fill="none" stroke="{LINE}"/>
+<path d="{chamfer(w, h, 14)}" fill="none" stroke="{OP}" stroke-opacity="0.55" stroke-width="1.2"/>
 """
 
-    write("hero.svg", 900, 336, body,
-          "Case File No. 0x50483430. Elavarasan Thandapani, alias HexPh4r40h: security engineer, DevOps, reverse engineer. Status active. Classified.",
+    write("elf_header.svg", w, h, body,
+          "Cyber ELF64 header for hexph4r40h.elf, unstripped x86-64/ARM64 binary. Elavarasan Thandapani, Offensive Security, DevOps, Reverse Engineer. hexpharoah.dev.",
           defs)
 
 
-# ───────────────────────────── CHAPTER HEADERS ─────────────────────────────
-def chapter(slug, num, title, sub, light=False):
-    txt = "#1b2430" if light else TEXT
-    dim = "#57606a" if light else DIM
-    line = "#c9d1d9" if light else LINE
-    green = "#1a7f37" if light else GREEN
-    cid, d = reveal_once(142, 4, 560, 44, 0.1, 0.55)
+# ───────────────────────────── SECTION HEADERS ─────────────────────────────
+def section(slug, tag, title, sub, accent=CFG, light=False):
+    txt = "#0f172a" if light else TEXT
+    dim = "#475569" if light else ADDR
+    line = "#cbd5e1" if light else LINE
+    pulse = "#0284c7" if light else OP
+    pill_fg = "#06090e"
+    pill_w = int(len(tag) * 7.8 + 26)
+    tx = pill_w + 18
+    cid, d = reveal_once(tx - 4, 4, 520, 44, 0.1, 0.45)
+    defs = d + (
+        "" if light else
+        f'<filter id="sg{slug}" x="-20%" y="-20%" width="140%" height="140%">'
+        f'<feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    )
+    glow = "" if light else f' filter="url(#sg{slug})"'
     body = f"""
 <rect x="0" y="56" width="900" height="2" fill="{line}"/>
-<rect x="-140" y="56" width="140" height="2" fill="{green}">
-  <animate attributeName="x" values="-140;900" dur="3.6s" repeatCount="indefinite"/>
+<rect x="-180" y="56" width="180" height="2" fill="{pulse}"{glow}>
+  <animate attributeName="x" values="-180;900" dur="3.4s" repeatCount="indefinite"/>
 </rect>
-<rect x="0" y="8" width="128" height="32" rx="4" fill="{MANILA}"/>
-<text x="64" y="29" font-size="13" font-weight="700" fill="#1a1405" text-anchor="middle" letter-spacing="1.5">CHAPTER {num}</text>
-<g clip-path="url(#{cid})"><text x="146" y="37" font-size="28" font-weight="700" fill="{txt}" letter-spacing="2">{esc(title)}</text></g>
-<text x="896" y="36" font-size="12" fill="{dim}" text-anchor="end" letter-spacing="1">{esc(sub)}</text>
+<path d="M8 8 H{pill_w - 8} L{pill_w} 16 V40 H0 V16 Z" fill="{accent}"/>
+<text x="{pill_w / 2:.0f}" y="29" font-size="12.5" font-weight="700" fill="{pill_fg}" text-anchor="middle" letter-spacing="1.2">{esc(tag)}</text>
+<g clip-path="url(#{cid})"><text x="{tx}" y="36" font-size="25" font-weight="700" fill="{txt}" letter-spacing="2">{esc(title)}</text></g>
+<text x="896" y="35" font-size="12" fill="{dim}" text-anchor="end" letter-spacing="0.8">{esc(sub)}</text>
 """
     sfx = "-light" if light else ""
-    write(f"chap-{slug}{sfx}.svg", 900, 62, body, f"Chapter {num}: {title}", d)
+    write(f"sec-{slug}{sfx}.svg", 900, 62, body, f"{tag}: {title}", defs)
 
 
-# ───────────────────────────── SUBJECT FILE ─────────────────────────────
-def fingerprint():
-    r = random.Random(11)
-    out = []
-    for i in range(1, 15):
-        rx = 5 + i * 5.2
-        ry = 7 + i * 6.9
-        dash = f"{r.randint(18, 70)} {r.randint(3, 9)} {r.randint(10, 40)} {r.randint(3, 8)}"
-        out.append(
-            f'<ellipse cx="86" cy="108" rx="{rx:.1f}" ry="{ry:.1f}" fill="none" stroke="{GREEN}" '
-            f'stroke-opacity="{0.35 + 0.03 * (i % 5):.2f}" stroke-width="1.6" stroke-dasharray="{dash}" '
-            f'transform="rotate({r.randint(-6, 6)} 86 108)"/>'
-        )
-    return "\n".join(out)
+# ───────────────────────────── SECTION I: .text DISASM + CFG + STACK GUARD ─────────────────────────────
+def profile():
+    w, h = 900, 514
+    defs = cyber_defs(w, h) + f'<clipPath id="pframe"><path d="{chamfer(w, h, 12)}"/></clipPath>'
+    body = [f'<g clip-path="url(#pframe)"><rect width="{w}" height="{h}" fill="{PANEL}"/><rect width="{w}" height="{h}" fill="url(#crt)"/>']
 
+    # header bar
+    body.append(f'<rect x="0" y="0" width="900" height="42" fill="{BAR}"/><rect x="0" y="42" width="900" height="1" fill="{LINE}"/>')
+    body.append(f'<rect x="0" y="0" width="6" height="42" fill="{OP}"/>')
+    body.append(f'<text x="22" y="26" font-size="12" font-weight="700" fill="{STR}" letter-spacing="1.4">DISASSEMBLY — hexph4r40h.elf :: _start (0x00401000)</text>')
+    body.append(f'<text x="876" y="26" font-size="10.5" fill="{SYM}" text-anchor="end" letter-spacing="1.2">x86-64 · INTEL · RING-3</text>')
 
-def subject():
-    rows = [
-        ("IDENTITY",  "Elavarasan Thandapani · HexPh4r40h",          GREEN),
-        ("INSTITUTE", "Sathyabama Institute of Science & Tech",      TEXT),
-        ("PROGRAMME", "B.E. CSE (Cyber Security) · 2023–2027 · 8.66",TEXT),
-        ("SERVICE",   "OWASP Sathyabama Chapter · Management Lead",  CYAN),
-        ("SECURITY",  "Web VAPT · Ghidra · Binary Ninja · 802.11",   TEXT),
-        ("PLATFORM",  "FastAPI · Node.js · Django · Docker · K8s",   TEXT),
+    # ── LEFT PANE: MINI CFG ──
+    body.append(f'<rect x="18" y="58" width="268" height="308" rx="4" fill="{BG}" stroke="{LINE}"/>')
+    body.append(corner_ticks(268, 308, OP, inset=0, size=10, x0=18, y0=58))
+    body.append(f'<text x="32" y="78" font-size="10" font-weight="700" fill="{CFG}" letter-spacing="1.5">CONTROL FLOW GRAPH</text>')
+
+    # edges
+    body.append(f'<path d="M152 126 V148" stroke="{ADDR}" stroke-width="1.6" fill="none"/>')
+    body.append(f'<path d="M126 190 V206 H84 V224" stroke="{SYM}" stroke-width="1.6" fill="none"/>')
+    body.append(f'<path d="M178 190 V206 H220 V224" stroke="{OP}" stroke-width="1.6" fill="none"/>')
+    body.append(f'<path d="M84 268 V284 H126 V298" stroke="{SYM}" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>')
+    body.append(f'<path d="M220 268 V284 H178 V298" stroke="{OP}" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>')
+    for ax, ay, col in [(152, 148, ADDR), (84, 224, SYM), (220, 224, OP), (126, 298, SYM), (178, 298, OP)]:
+        body.append(f'<path d="M{ax - 4} {ay - 6} L{ax} {ay} L{ax + 4} {ay - 6} Z" fill="{col}"/>')
+
+    # glowing execution trace dots
+    body.append(f'<circle r="3.4" fill="{SYM}" filter="url(#glowG)"><animateMotion dur="3.1s" repeatCount="indefinite" path="M152 126 V148 M126 190 V206 H84 V224 M84 268 V284 H126 V298"/></circle>')
+    body.append(f'<circle r="3.2" fill="{OP}" filter="url(#glowB)"><animateMotion dur="3.1s" begin="1.55s" repeatCount="indefinite" path="M152 126 V148 M178 190 V206 H220 V224 M220 268 V284 H178 V298"/></circle>')
+
+    nodes = [
+        (78,  88,  148, 38, "0x401000",   "_start",         STR),
+        (78,  148, 148, 42, "0x401040",   "sym.main()",     SYM),
+        (28,  224, 112, 44, "jnz: taken", "offsec_vapt()",  SYM),
+        (164, 224, 112, 44, "jz: fall",   "devops_k8s()",   OP),
+        (72,  298, 160, 42, "merge",      "re_80211_lab()", CFG),
     ]
-    h = 500
-    defs = '<clipPath id="fp"><ellipse cx="86" cy="108" rx="86" ry="108"/></clipPath>'
-    body = [f'<rect width="900" height="{h}" rx="12" fill="{PANEL}" stroke="{LINE}"/>']
+    for nx, ny, nw, nh, ntop, nbot, ncol in nodes:
+        body.append(
+            f'<rect x="{nx}" y="{ny}" width="{nw}" height="{nh}" rx="3" fill="{PANEL}" stroke="{ncol}" stroke-opacity="0.8"/>'
+            f'<rect x="{nx}" y="{ny}" width="{nw}" height="15" fill="{BAR}"/>'
+            f'<text x="{nx + 7}" y="{ny + 11}" font-size="8.8" fill="{ADDR}">{ntop}</text>'
+            f'<text x="{nx + nw / 2:.0f}" y="{ny + nh - 10}" font-size="11" font-weight="700" fill="{ncol}" text-anchor="middle">{nbot}</text>'
+        )
+    body.append(f'<text x="152" y="356" font-size="9.5" fill="{JMP}" text-anchor="middle" letter-spacing="1">__stack_chk_guard: 0xdeadbeef</text>')
 
-    # header strip
-    body.append(f'<rect x="0" y="0" width="900" height="44" rx="12" fill="{PANEL_ALT}"/><rect x="0" y="30" width="900" height="14" fill="{PANEL_ALT}"/>')
-    body.append(f'<text x="28" y="28" font-size="13" font-weight="700" fill="{MANILA}" letter-spacing="2">CASE FILE 001 · SUBJECT PROFILE</text>')
-    body.append(f'<text x="872" y="28" font-size="12" fill="{DIM}" text-anchor="end" letter-spacing="2">ID: 0x50483430 · CHENNAI, IN</text>')
-    body.append(f'<rect x="0" y="44" width="900" height="1" fill="{LINE}"/>')
+    # ── RIGHT PANE: ANNOTATED DISASSEMBLY ──
+    body.append(f'<rect x="302" y="58" width="580" height="308" rx="4" fill="{BG}" stroke="{LINE}"/>')
+    body.append(f'<text x="318" y="78" font-size="10.5" font-weight="700" fill="{OP}" letter-spacing="1.3">0x00401040 &lt;sym.main&gt;:</text>')
+    body.append(f'<text x="866" y="78" font-size="9.5" fill="{JMP}" text-anchor="end">;; anti-tamper active</text>')
 
-    # fingerprint column
-    body.append(
-        f'<g transform="translate(56 70)">'
-        f'<ellipse cx="86" cy="108" rx="88" ry="110" fill="#0d141d" stroke="{GREEN}" stroke-opacity="0.45"/>'
-        f'<g clip-path="url(#fp)">{fingerprint()}'
-        f'<rect x="0" y="0" width="172" height="5" fill="{GREEN}" opacity="0.75">'
-        f'<animate attributeName="y" values="0;212;0" dur="2.6s" repeatCount="indefinite"/></rect>'
-        f'</g></g>'
-    )
-    body.append(
-        f'<text x="142" y="314" font-size="11" font-weight="700" fill="{GREEN}" text-anchor="middle" letter-spacing="2">PRINT MATCH: CONFIRMED'
-        f'<animate attributeName="opacity" values="1;1;0.45;1" keyTimes="0;0.7;0.85;1" dur="2.4s" repeatCount="indefinite"/></text>'
-    )
-
-    # vertical divider
-    body.append(f'<rect x="274" y="64" width="1" height="270" fill="{LINE}"/>')
-
-    # profile rows
-    for i, (k, v, col) in enumerate(rows):
-        y = 90 + i * 34
-        cid, d = reveal_once(300, y - 18, 576, 26, 0.15 + i * 0.14, 0.4)
+    disasm = [
+        ("401040", "endbr64", "",                "; CET indirect branch guard",         OP,  TEXT),
+        ("401044", "mov",     "rax, fs:0x28",    "; load stack canary",                 OP,  JMP),
+        ("40104d", "lea",     "rdi, [s_ident]",  "; Elavarasan · HexPh4r40h",           OP,  SYM),
+        ("401054", "lea",     "rsi, [s_edu]",    "; Sathyabama · CSE CyberSec · 8.66",  OP,  STR),
+        ("40105b", "call",    "sym.owasp_lead",  "; OWASP Sathyabama · 250+ students",  JMP, SYM),
+        ("401060", "lea",     "rdx, [s_arsenal]"," ; VAPT · Ghidra · BinNinja · 802.11",OP,  TEXT),
+        ("401067", "call",    "sym.deploy_ops",  "; Docker · K8s · AWS EC2 · Traefik",  JMP, OP),
+        ("40106c", "xor",     "eax, 0x37",       "; payload obfuscation check",         CFG, STR),
+        ("40106f", "cmp",     "eax, 0x56",       "; attack_surface -> ELEVATED",        OP,  TEXT),
+    ]
+    for i, (addr, mnem, ops, cmt, mcol, ocol) in enumerate(disasm):
+        y = 104 + i * 24
+        cid, d = reveal_once(314, y - 14, 560, 20, 0.1 + i * 0.07, 0.35)
         defs += d
         body.append(
             f'<g clip-path="url(#{cid})">'
-            f'<text x="304" y="{y}" font-size="12" fill="{DIM}" letter-spacing="1.5">{k}</text>'
-            f'<text x="414" y="{y}" font-size="14" fill="{col}">{esc(v)}</text></g>'
+            f'<text xml:space="preserve" x="318" y="{y}" font-size="11.2">'
+            f'<tspan fill="{ADDR}">{addr}:</tspan>  '
+            f'<tspan fill="{mcol}" font-weight="700">{mnem:<7}</tspan> '
+            f'<tspan fill="{ocol}">{esc(ops):<17}</tspan>'
+            f'<tspan fill="{CFG}">{esc(cmt.lstrip())}</tspan>'
+            f'</text></g>'
         )
 
-    # threat bar
-    ty = 90 + len(rows) * 34
-    body.append(f'<text x="304" y="{ty}" font-size="12" fill="{DIM}" letter-spacing="1.5">THREAT LVL</text>')
-    body.append(f'<rect x="414" y="{ty - 13}" width="320" height="14" rx="3" fill="#0d141d" stroke="{LINE}"/>')
+    # Threat / surface meter
+    body.append(f'<line x1="318" y1="322" x2="866" y2="322" stroke="{LINE}"/>')
+    body.append(f'<text x="318" y="346" font-size="10.5" fill="{ADDR}" letter-spacing="1.2">THREAT_VEC:</text>')
+    body.append(f'<rect x="406" y="336" width="320" height="12" rx="2" fill="{PANEL}" stroke="{LINE}"/>')
     body.append(
-        f'<rect x="416" y="{ty - 11}" width="0" height="10" rx="2" fill="{RED}">'
-        f'<animate attributeName="width" from="0" to="276" begin="0.9s" dur="0.7s" fill="freeze"/></rect>'
+        f'<rect x="408" y="338" width="0" height="8" rx="1" fill="{JMP}" filter="url(#glowR)">'
+        f'<animate attributeName="width" from="0" to="276" begin="0.75s" dur="0.6s" fill="freeze"/></rect>'
     )
-    body.append(
-        f'<text x="748" y="{ty}" font-size="13" font-weight="700" fill="{RED}" letter-spacing="2" opacity="0">ELEVATED'
-        f'{fade_in_once(1.4, 0.35)}</text>'
-    )
+    body.append(f'<text x="738" y="346" font-size="10.5" font-weight="700" fill="{JMP}" letter-spacing="1.2" opacity="0">0x56 / 0x64 · CRIT{fade_in_once(1.2, 0.3)}</text>')
 
-    # statement + domain chips
-    body.append(f'<rect x="28" y="348" width="844" height="1" fill="{LINE}"/>')
-    body.append(f'<text x="40" y="374" font-size="11" font-weight="700" fill="{MANILA}" letter-spacing="2">// EXECUTIVE DOSSIER</text>')
-    c1, d1 = reveal_once(36, 380, 824, 22, 0.9, 0.6)
-    c2, d2 = reveal_once(36, 402, 824, 22, 1.2, 0.6)
+    # ── BOTTOM PANE: DECOMPILED SUMMARY + DOMAIN FLAGS ──
+    body.append(f'<rect x="18" y="380" width="864" height="114" rx="4" fill="{BG}" stroke="{LINE}"/>')
+    body.append(f'<text x="34" y="402" font-size="11" font-weight="700" fill="{CFG}" letter-spacing="1.4">/* decompiled summary — hexph4r40h.c */</text>')
+    c1, d1 = reveal_once(30, 408, 836, 20, 0.8, 0.5)
+    c2, d2 = reveal_once(30, 428, 836, 20, 1.0, 0.5)
     defs += d1 + d2
-    body.append(f'<g clip-path="url(#{c1})"><text x="40" y="396" font-size="13" fill="{TEXT}">Cybersecurity engineer building offensive security tools and production-grade web platforms.</text></g>')
-    body.append(f'<g clip-path="url(#{c2})"><text x="40" y="418" font-size="13" fill="{TEXT}">Bridges web VAPT, reverse engineering &amp; 802.11 wireless IDS with Docker, Kubernetes &amp; AWS EC2.</text></g>')
+    body.append(f'<g clip-path="url(#{c1})"><text x="34" y="424" font-size="12.5" fill="{TEXT}">Cybersecurity engineer building offensive security tools and production-grade web platforms.</text></g>')
+    body.append(f'<g clip-path="url(#{c2})"><text x="34" y="444" font-size="12.5" fill="{TEXT}">Bridges web VAPT, binary reverse engineering &amp; 802.11 IDS with Docker, Kubernetes &amp; AWS EC2.</text></g>')
 
-    domains = [
-        ("OFFENSIVE SECURITY", GREEN),
-        ("DEVOPS & CLOUD",     CYAN),
-        ("REVERSE ENGINEERING",MANILA),
-        ("WIRELESS / 802.11",  ORANGE),
+    flags = [
+        ("OFFENSIVE_SEC",   SYM),
+        ("CLOUD_DEVOPS",    OP),
+        ("REVERSE_ENG",     STR),
+        ("WIRELESS_802.11", JMP),
     ]
-    dx = 40
-    for dlabel, dcol in domains:
-        dw = int(len(dlabel) * 7.2 + 34)
+    fx = 34
+    for flab, fcol in flags:
+        fw = int(len(flab) * 7.2 + 30)
         body.append(
-            f'<rect x="{dx}" y="442" width="{dw}" height="28" rx="6" fill="{PANEL_ALT}" stroke="{dcol}" stroke-opacity="0.55"/>'
-            f'<circle cx="{dx + 14}" cy="456" r="3.5" fill="{dcol}"/>'
-            f'<text x="{dx + 25}" y="460" font-size="11" font-weight="700" fill="{TEXT}" letter-spacing="1">{esc(dlabel)}</text>'
+            f'<rect x="{fx}" y="458" width="{fw}" height="24" rx="3" fill="{PANEL}" stroke="{fcol}" stroke-opacity="0.7"/>'
+            f'<circle cx="{fx + 12}" cy="470" r="3" fill="{fcol}"/>'
+            f'<text x="{fx + 22}" y="474" font-size="10.5" font-weight="700" fill="{TEXT}" letter-spacing="0.8">{flab}</text>'
         )
-        dx += dw + 12
+        fx += fw + 12
 
-    # ambient scanline
-    body.append(f'<rect x="0" y="45" width="900" height="2" fill="{GREEN}" opacity="0.1"><animate attributeName="y" values="45;{h - 4};45" dur="7s" repeatCount="indefinite"/></rect>')
-    write("subject.svg", 900, h, "\n".join(body),
-          "Case file 001, subject profile. Elavarasan Thandapani, HexPh4r40h. Sathyabama Institute of Science and Technology, B.E. CSE Cyber Security, CGPA 8.66. OWASP Sathyabama Student Chapter Lead.", defs)
+    body.append(f'<rect x="0" y="43" width="900" height="2" fill="{OP}" opacity="0.1"><animate attributeName="y" values="43;{h - 4};43" dur="6.8s" repeatCount="indefinite"/></rect>')
+    body.append(f'</g><path d="{chamfer(w, h, 12)}" fill="none" stroke="{OP}" stroke-opacity="0.45" stroke-width="1.2"/>')
+
+    write("profile.svg", w, h, "\n".join(body),
+          "Disassembly and CFG for hexph4r40h.elf main. Elavarasan Thandapani, Sathyabama Institute B.E. CSE Cyber Security, CGPA 8.66, OWASP Sathyabama Chapter Lead.",
+          defs)
 
 
-# ───────────────────────────── CLEARANCE LEVELS (SKILLS) ─────────────────────────────
-def locker():
-    colors = {5: GREEN, 4: CYAN, 3: MANILA, 2: ORANGE}
-    h = 70 + len(SKILLS) * 90 + 18
-    body = [f'<rect width="900" height="{h}" rx="12" fill="{BG}" stroke="{LINE}"/>']
-    body.append(f'<text x="28" y="34" font-size="13" font-weight="700" fill="{MANILA}" letter-spacing="2">EVIDENCE LOCKER · CLEARANCE LEVELS</text>')
-    body.append(f'<text x="872" y="34" font-size="11" fill="{DIM}" text-anchor="end" letter-spacing="1.5">SECURITY · CLOUD · FULL-STACK</text>')
-    body.append(f'<rect x="0" y="46" width="900" height="1" fill="{LINE}"/>')
+# ───────────────────────────── SECTION II: .symtab (SKILLS) ─────────────────────────────
+def symtab():
+    colors = {5: SYM, 4: OP, 3: STR, 2: CFG}
+    w, h = 900, 88 + len(SYMTAB) * 84 + 18
+    defs = cyber_defs(w, h) + f'<clipPath id="sframe"><path d="{chamfer(w, h, 12)}"/></clipPath>'
+    body = [f'<g clip-path="url(#sframe)"><rect width="{w}" height="{h}" fill="{BG}"/><rect width="{w}" height="{h}" fill="url(#crt)"/>']
 
-    for ri, (lvl, name, items) in enumerate(SKILLS):
-        y = 60 + ri * 90
-        col = colors.get(lvl, GREEN)
-        body.append(f'<rect x="20" y="{y}" width="860" height="76" rx="8" fill="{PANEL}" stroke="{LINE}"/>')
-        body.append(f'<rect x="20" y="{y}" width="6" height="76" rx="3" fill="{col}"/>')
-        body.append(f'<text x="44" y="{y + 33}" font-size="24" font-weight="700" fill="{col}" letter-spacing="2">LVL {lvl}</text>')
-        body.append(f'<text x="44" y="{y + 52}" font-size="10.5" fill="{DIM}" letter-spacing="1.5">{esc(name)}</text>')
+    body.append(f'<rect x="0" y="0" width="900" height="42" fill="{BAR}"/><rect x="0" y="42" width="900" height="1" fill="{LINE}"/>')
+    body.append(f'<rect x="0" y="0" width="6" height="42" fill="{SYM}"/>')
+    body.append(f'<text x="22" y="26" font-size="12" font-weight="700" fill="{STR}" letter-spacing="1.4">$ readelf -sW --demangle hexph4r40h.elf</text>')
+    body.append(f'<text x="876" y="26" font-size="10.5" fill="{SYM}" text-anchor="end" letter-spacing="1.2">20 EXPORTED · GOT/PLT READY</text>')
+
+    body.append(
+        f'<text x="34" y="68" font-size="10" font-weight="700" fill="{ADDR}" letter-spacing="1.2">VADDR / SHNDX</text>'
+        f'<text x="134" y="68" font-size="10" font-weight="700" fill="{ADDR}" letter-spacing="1.2">BIND / H</text>'
+        f'<text x="246" y="68" font-size="10" font-weight="700" fill="{ADDR}" letter-spacing="1.2">SYMBOLS &amp; DYNAMIC IMPORTS</text>'
+    )
+    body.append(f'<rect x="20" y="76" width="860" height="1" fill="{LINE}"/>')
+
+    for ri, (lvl, vaddr, bind, stype, sec, ent, items) in enumerate(SYMTAB):
+        y = 88 + ri * 84
+        col = colors.get(lvl, SYM)
+        body.append(f'<rect x="20" y="{y}" width="860" height="72" rx="4" fill="{PANEL}" stroke="{LINE}"/>')
+        body.append(f'<rect x="20" y="{y}" width="5" height="72" fill="{col}"/>')
+
+        body.append(f'<text x="34" y="{y + 27}" font-size="11.5" font-weight="700" fill="{OP}">{vaddr}</text>')
+        body.append(f'<text x="34" y="{y + 45}" font-size="10.5" fill="{col}" letter-spacing="0.7">{sec}</text>')
         for p in range(5):
-            on = p < lvl
-            body.append(f'<rect x="{44 + p * 14}" y="{y + 60}" width="10" height="4" rx="1" fill="{col if on else LINE}"/>')
+            glow_a = ' filter="url(#glowG)"' if p < lvl and lvl == 5 else ""
+            body.append(f'<rect x="{34 + p * 12}" y="{y + 54}" width="9" height="4" rx="1" fill="{col if p < lvl else LINE}"{glow_a}/>')
 
-        x = 186
+        body.append(f'<text x="134" y="{y + 27}" font-size="11" font-weight="700" fill="{TEXT}">{bind}</text>')
+        body.append(f'<text x="134" y="{y + 45}" font-size="10" fill="{ADDR}">STT_{stype}</text>')
+        body.append(f'<text x="134" y="{y + 61}" font-size="10" fill="{STR}">{ent}</text>')
+
+        body.append(f'<line x1="228" y1="{y + 12}" x2="228" y2="{y + 60}" stroke="{LINE}"/>')
+
+        x = 244
         for ci, item in enumerate(items):
-            w = int(len(item) * 8.2 + 30)
-            if x + w > 872:
-                raise ValueError(f"Skill pill '{item}' overflows row {name}: x+w={x + w}")
-            delay = 0.15 + ri * 0.20 + ci * 0.07
+            pw = int(len(item) * 7.6 + 24)
+            if x + pw > 872:
+                raise ValueError(f"Symbol pill '{item}' overflows {sec}: x+pw={x + pw}")
+            delay = 0.1 + ri * 0.14 + ci * 0.05
             body.append(
                 f'<g opacity="0">'
-                f'<animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.35s" fill="freeze"/>'
-                f'<animateTransform attributeName="transform" type="translate" from="24 0" to="0 0" begin="{delay:.2f}s" dur="0.35s" fill="freeze"/>'
-                f'<rect x="{x}" y="{y + 21}" width="{w}" height="34" rx="6" fill="{PANEL_ALT}" stroke="{col}" stroke-opacity="0.65"/>'
-                f'<circle cx="{x + 12}" cy="{y + 38}" r="3.5" fill="{BG}" stroke="{col}" stroke-width="1.5"/>'
-                f'<text x="{x + 22}" y="{y + 42.5}" font-size="13" fill="{TEXT}">{esc(item)}</text>'
+                f'<animate attributeName="opacity" from="0" to="1" begin="{delay:.2f}s" dur="0.3s" fill="freeze"/>'
+                f'<animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="{delay:.2f}s" dur="0.3s" fill="freeze"/>'
+                f'<rect x="{x}" y="{y + 20}" width="{pw}" height="32" rx="3" fill="{BG}" stroke="{col}" stroke-opacity="0.72"/>'
+                f'<text x="{x + pw / 2:.0f}" y="{y + 40}" font-size="12" fill="{TEXT}" text-anchor="middle">{esc(item)}</text>'
                 f'</g>'
             )
-            x += w + 9
+            x += pw + 8
 
-    body.append(f'<rect x="20" y="60" width="860" height="2" fill="{GREEN}" opacity="0.12"><animate attributeName="y" values="60;{h - 22};60" dur="6s" repeatCount="indefinite"/></rect>')
-    label = "Skill clearance levels. " + " ".join(f"Level {l} {n}: {', '.join(i)}." for l, n, i in SKILLS)
-    write("locker.svg", 900, h, "\n".join(body), label)
+    body.append(f'<rect x="20" y="88" width="860" height="2" fill="{SYM}" opacity="0.16" filter="url(#glowG)"><animate attributeName="y" values="88;{h - 20};88" dur="5.2s" repeatCount="indefinite"/></rect>')
+    body.append(f'</g><path d="{chamfer(w, h, 12)}" fill="none" stroke="{SYM}" stroke-opacity="0.4" stroke-width="1.2"/>')
+
+    label = "ELF Symbol Table. " + " ".join(f"{sec}: {', '.join(items)}." for _, _, _, _, sec, _, items in SYMTAB)
+    write("symtab.svg", w, h, "\n".join(body), label, defs)
 
 
-# ───────────────────────────── EXHIBIT CARDS ─────────────────────────────
-def exhibit_cards():
-    stat_col = {"SOLVED": GREEN, "ACTIVE": CYAN, "DEPLOYED": MANILA, "CLASSIFIED": RED, "DRAFT": DIM}
-    for i, (title, desc, tags, status) in enumerate(PROJECTS, 1):
-        col = stat_col.get(status, DIM)
+# ───────────────────────────── SECTION III: CALLGRAPH BASIC BLOCKS ─────────────────────────────
+def callgraph_cards():
+    stat_col = {"EXPORTED": SYM, "HOOKED": OP, "RET 0": STR, "LOOP": CFG, "PACKED": JMP}
+    for i, (vaddr, sig, op_hex, desc, tags, status, xrefs, sz) in enumerate(FUNCTIONS, 1):
+        col = stat_col.get(status, ADDR)
+        w, h = 290, 224
         lines = textwrap.wrap(desc, 34)[:3]
-        b = [f'<rect x="0.5" y="12.5" width="289" height="193" rx="10" fill="{PANEL}" stroke="{LINE}"/>']
-        # folder tab
-        b.append(f'<path d="M14 12 V6 Q14 0 20 0 H108 Q114 0 117 6 L124 12 Z" fill="{MANILA}"/>')
-        b.append(f'<text x="22" y="10" font-size="10" font-weight="700" fill="#1a1405" letter-spacing="1.5">EXHIBIT {i:02d}</text>')
-        b.append(f'<text x="22" y="34" font-size="10" fill="{DIM}" letter-spacing="1.2">CASE // 0x{i:02X}</text>')
+        defs = (
+            f'<clipPath id="fc{i}"><path d="{chamfer(w, 212, 10)}"/></clipPath>'
+            f'<filter id="gl{i}" x="-20%" y="-20%" width="140%" height="140%">'
+            f'<feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        )
+        b = [f'<g clip-path="url(#fc{i})"><rect width="{w}" height="212" fill="{PANEL}"/>']
 
-        # stamp
-        stamp_w = 96 if len(status) >= 8 else 86
+        # header bar
+        b.append(f'<rect x="0" y="0" width="{w}" height="31" fill="{BAR}"/>')
+        b.append(f'<rect x="0" y="31" width="{w}" height="1" fill="{LINE}"/>')
+        b.append(f'<rect x="0" y="0" width="5" height="31" fill="{col}"/>')
+        b.append(f'<text x="16" y="20" font-size="10.5" font-weight="700" fill="{ADDR}">loc_{vaddr[2:]}:</text>')
+
+        pw = max(62, int(len(status) * 6.8 + 16))
+        b.append(f'<rect x="{278 - pw}" y="7" width="{pw}" height="18" rx="2" fill="{BG}" stroke="{col}"/>')
         b.append(
-            f'<g transform="translate(232 34) rotate(-8)">'
-            f'<rect x="{-stamp_w // 2}" y="-11" width="{stamp_w}" height="22" rx="3" fill="{BG}" fill-opacity="0.7" stroke="{col}" stroke-width="1.8"/>'
-            f'<text x="0" y="4.5" font-size="10.5" font-weight="700" fill="{col}" text-anchor="middle" letter-spacing="1.6">{status}</text>'
-            f'<animate attributeName="opacity" values="1;1;0.6;1" keyTimes="0;0.7;0.85;1" dur="3.2s" begin="{i * 0.3}s" repeatCount="indefinite"/></g>'
+            f'<text x="{278 - pw / 2:.0f}" y="19.5" font-size="9.2" font-weight="700" fill="{col}" text-anchor="middle" letter-spacing="1">{status}'
+            f'<animate attributeName="opacity" values="1;1;0.45;1" keyTimes="0;0.7;0.85;1" dur="2.8s" begin="{i * 0.25}s" repeatCount="indefinite"/></text>'
         )
 
-        # title & description
-        b.append(f'<text x="22" y="68" font-size="15.5" font-weight="700" fill="{TEXT}">{esc(title[:26])}</text>')
+        # signature + xrefs
+        b.append(f'<text x="16" y="58" font-size="15.5" font-weight="700" fill="{TEXT}">{esc(sig[:25])}</text>')
+        b.append(f'<text x="16" y="74" font-size="9.8" fill="{CFG}">; xrefs:{xrefs}  sz:{sz}  {vaddr}</text>')
+
+        # description
         for li, ln in enumerate(lines):
-            b.append(f'<text x="22" y="{92 + li * 18}" font-size="12" fill="{DIM}">{esc(ln)}</text>')
+            b.append(f'<text x="16" y="{96 + li * 16}" font-size="11.2" fill="{ADDR}">{esc(ln)}</text>')
+
+        # raw opcode preview strip
+        b.append(f'<rect x="16" y="142" width="258" height="20" rx="2" fill="{BG}" stroke="{LINE}"/>')
+        b.append(f'<text x="24" y="155.5" font-size="9.5" fill="{col}" opacity="0.9">&gt; {op_hex}</text>')
 
         # tags
-        b.append(f'<rect x="22" y="156" width="246" height="1" fill="{LINE}"/>')
-        x = 22
-        for t in tags[:4]:
-            w = int(len(t) * 6.8 + 18)
-            if x + w > 272:
+        x = 16
+        for t in tags[:3]:
+            tw = int(len(t) * 6.8 + 18)
+            if x + tw > 274:
                 break
             b.append(
-                f'<rect x="{x}" y="166" width="{w}" height="22" rx="4" fill="{PANEL_ALT}" stroke="{col}" stroke-opacity="0.6"/>'
-                f'<text x="{x + w / 2:.0f}" y="181" font-size="11" fill="{TEXT}" text-anchor="middle">{esc(t)}</text>'
+                f'<rect x="{x}" y="172" width="{tw}" height="22" rx="3" fill="{BG}" stroke="{col}" stroke-opacity="0.65"/>'
+                f'<text x="{x + tw / 2:.0f}" y="187" font-size="10.2" fill="{TEXT}" text-anchor="middle">{esc(t)}</text>'
             )
-            x += w + 8
+            x += tw + 8
 
-        # scanline & target brackets
+        # scanline
         b.append(
-            f'<rect x="1" y="14" width="288" height="2" fill="{col}" opacity="0.16">'
-            f'<animate attributeName="y" values="14;202;14" dur="4.5s" begin="{i * 0.5}s" repeatCount="indefinite"/></rect>'
+            f'<rect x="0" y="32" width="{w}" height="2" fill="{col}" opacity="0.16" filter="url(#gl{i})">'
+            f'<animate attributeName="y" values="32;206;32" dur="4.4s" begin="{i * 0.4}s" repeatCount="indefinite"/></rect>'
         )
-        b.append(
-            f'<path d="M6 30 V16 H20 M270 16 H284 V30 M284 190 V204 H270 M20 204 H6 V190" fill="none" stroke="{col}" stroke-width="1.5">'
-            f'<animate attributeName="opacity" values="0.35;0.95;0.35" dur="2.8s" begin="{i * 0.4}s" repeatCount="indefinite"/></path>'
-        )
-        write(f"exhibit-{i:02d}.svg", 290, 206, "\n".join(b),
-              f"Exhibit {i:02d}, status {status}: {title}. {desc} Tags: {', '.join(tags)}.")
+        b.append(f'</g><path d="{chamfer(w, 212, 10)}" fill="none" stroke="{col}" stroke-opacity="0.7" stroke-width="1.2"/>')
+
+        # outgoing CFG branch connector
+        b.append(f'<path d="M145 212 V221" stroke="{col}" stroke-width="1.8"/>')
+        b.append(f'<path d="M141 217 L145 223 L149 217 Z" fill="{col}"/>')
+
+        write(f"fn-{i:02d}.svg", w, h, "\n".join(b),
+              f"Function {sig} at {vaddr}, status {status}: {desc} Tags: {', '.join(tags)}.", defs)
 
 
-# ───────────────────────────── INTERVIEW TRANSCRIPT ─────────────────────────────
-def notes():
-    defs = ""
-    h = 424
-    b = [f'<rect width="900" height="{h}" rx="12" fill="{PANEL}" stroke="{LINE}"/>']
-    b.append(f'<rect width="900" height="44" rx="12" fill="{PANEL_ALT}"/><rect y="30" width="900" height="14" fill="{PANEL_ALT}"/>')
-    b.append(f'<text x="28" y="28" font-size="13" font-weight="700" fill="{MANILA}" letter-spacing="2">INTERVIEW TRANSCRIPT · TAPE 07 · SUBJECT: HEXPH4R40H</text>')
-    b.append(f'<circle cx="836" cy="22" r="5" fill="{RED}"><animate attributeName="opacity" values="1;0.15;1" dur="1.2s" repeatCount="indefinite"/></circle>')
-    b.append(f'<text x="848" y="27" font-size="12" font-weight="700" fill="{RED}" letter-spacing="2">REC</text>')
-    b.append(f'<rect x="0" y="44" width="900" height="1" fill="{LINE}"/>')
+# ───────────────────────────── SECTION IV: .rodata DECOMPILED + GDB REGS ─────────────────────────────
+def decompile():
+    w, h = 900, 456
+    defs = cyber_defs(w, h) + f'<clipPath id="dframe"><path d="{chamfer(w, h, 12)}"/></clipPath>'
+    b = [f'<g clip-path="url(#dframe)"><rect width="{w}" height="{h}" fill="{PANEL}"/><rect width="{w}" height="{h}" fill="url(#crt)"/>']
 
-    t = 0.15
-    y = 84
-    for ts, q, a in INTERVIEW:
-        for who, msg, col in (("INVESTIGATOR", q, DIM), ("HEXPH4R40H  ", a, GREEN)):
-            cid, d = reveal_once(36, y - 18, 836, 26, t, 0.45)
-            defs += d
-            tag = f"[{ts}]" if who == "INVESTIGATOR" else "          "
-            b.append(
-                f'<g clip-path="url(#{cid})">'
-                f'<text xml:space="preserve" x="38" y="{y}" font-size="14" fill="{TEXT}">'
-                f'<tspan fill="{DIM}" font-size="12">{tag}</tspan> '
-                f'<tspan fill="{col}" font-weight="700">{who}:</tspan> {esc(msg)}</text></g>'
-            )
-            t += 0.25
-            y += 28
-        y += 18
+    b.append(f'<rect x="0" y="0" width="900" height="42" fill="{BAR}"/><rect x="0" y="42" width="900" height="1" fill="{LINE}"/>')
+    b.append(f'<rect x="0" y="0" width="6" height="42" fill="{CFG}"/>')
+    b.append(f'<text x="22" y="26" font-size="12" font-weight="700" fill="{STR}" letter-spacing="1.4">DECOMPILER — hexph4r40h.c :: interrogate()</text>')
+    b.append(f'<circle cx="758" cy="21" r="4.5" fill="{JMP}" filter="url(#glowR)"><animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/></circle>')
+    b.append(f'<text x="770" y="25" font-size="10.2" font-weight="700" fill="{JMP}" letter-spacing="1.2">SIGTRAP ARMED</text>')
 
-    # oscilloscope / waveform container
-    b.append(f'<rect x="28" y="316" width="844" height="86" rx="8" fill="{BG}" stroke="{LINE}"/>')
-    b.append(f'<text x="44" y="336" font-size="11" font-weight="700" fill="{MANILA}" letter-spacing="2">AUDIO STREAM // 44.1kHz · ENCRYPTED CHANNEL</text>')
-    b.append(f'<text x="856" y="336" font-size="11" fill="{GREEN}" text-anchor="end" letter-spacing="1.5">SIGNAL: LOCKED</text>')
-    b.append(f'<line x1="44" y1="368" x2="856" y2="368" stroke="{LINE}" stroke-width="1" stroke-dasharray="4 4"/>')
+    code_lines = [
+        [(CFG, "int32_t "), (SYM, "interrogate"), (TEXT, "("), (CFG, "const char "), (TEXT, "*q) {")],
+        [(CFG, "  if ("), (OP, "ptrace"), (TEXT, "(PTRACE_TRACEME, "), (STR, "0, 0, 0"), (TEXT, ") &lt; 0) "), (JMP, "_exit(0xCC);")],
+        [(CFG, "  /* Q1: What hides inside encrypted network streams? */")],
+        [(CFG, "  if "), (TEXT, "("), (OP, "strstr"), (TEXT, "(q, "), (STR, '"streams"'), (TEXT, "))  "), (CFG, "return "), (STR, '"Real flags. And decoys."'), (TEXT, ";")],
+        [(CFG, "  /* Q2: How long do your CTF challenges hold teams? */")],
+        [(CFG, "  if "), (TEXT, "("), (OP, "strstr"), (TEXT, "(q, "), (STR, '"hold_time"'), (TEXT, ")) "), (CFG, "return "), (STR, '"Days. Every second."'), (TEXT, ";")],
+        [(CFG, "  /* Q3: Why break binaries &amp; build platforms? */")],
+        [(OP, "  puts"), (TEXT, "("), (STR, '"Break code to harden it. Ship infra that survives."'), (TEXT, ");")],
+        [(CFG, "  return "), (SYM, "HARDEN"), (TEXT, " | "), (OP, "SHIP"), (TEXT, ";")],
+        [(TEXT, "}")],
+    ]
+    b.append(f'<rect x="18" y="54" width="34" height="260" rx="2" fill="{BG}" stroke="{LINE}"/>')
+    for idx, segs in enumerate(code_lines, 1):
+        y = 77 + (idx - 1) * 24
+        cid, d = reveal_once(58, y - 15, 816, 21, 0.08 + idx * 0.055, 0.32)
+        defs += d
+        # Note: keep raw < / & already escaped properly via esc()
+        rendered = []
+        for c, t in segs:
+            safe = t.replace("&lt;", "<").replace("&amp;", "&")
+            rendered.append(f'<tspan fill="{c}">{esc(safe)}</tspan>')
+        b.append(f'<text x="35" y="{y}" font-size="11" fill="{ADDR}" text-anchor="middle">{idx:02d}</text>')
+        b.append(f'<g clip-path="url(#{cid})"><text xml:space="preserve" x="62" y="{y}" font-size="12.5">{"".join(rendered)}</text></g>')
 
-    r = random.Random(3)
-    for i in range(68):
-        x = 44 + i * 12
-        vals = [r.randint(6, 36) for _ in range(4)]
-        vals.append(vals[0])
-        hs = ";".join(str(v) for v in vals)
-        ys = ";".join(f"{368 - v / 2:.1f}" for v in vals)
-        dur = r.uniform(0.9, 1.7)
-        b.append(
-            f'<rect x="{x}" y="{368 - vals[0] / 2:.1f}" width="5" height="{vals[0]}" rx="2" fill="{GREEN}" opacity="0.6">'
-            f'<animate attributeName="height" values="{hs}" dur="{dur:.2f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="y" values="{ys}" dur="{dur:.2f}s" repeatCount="indefinite"/></rect>'
-        )
+    # GDB registers watch pane
+    b.append(f'<rect x="18" y="334" width="864" height="102" rx="4" fill="{BG}" stroke="{LINE}"/>')
+    b.append(f'<text x="34" y="354" font-size="10.2" font-weight="700" fill="{CFG}" letter-spacing="1.4">GDB // REGISTERS</text>')
+    b.append(f'<text x="866" y="354" font-size="10" fill="{SYM}" text-anchor="end" letter-spacing="1">EFLAGS: [ ZF=0 SF=0 PF=1 IF=1 TF=1 ]</text>')
 
-    label = "Interview transcript. " + " ".join(f"Investigator: {q} HexPh4r40h: {a}" for _, q, a in INTERVIEW)
-    write("notes.svg", 900, h, "\n".join(b), label, defs)
+    regs_row1 = [("RAX", "0x0000000000001337", SYM), ("RDI", "0x0000000000402040", OP), ("RSI", "0x00007fffffffde40", STR)]
+    regs_row2 = [("RIP", "0x000000000040105b", JMP), ("RSP", "0x00007fffffffdd80", TEXT), ("RBP", "0x00007fffffffdda0", TEXT)]
+    for ri, row in enumerate((regs_row1, regs_row2)):
+        ry = 382 + ri * 30
+        for ci, (rname, rval, rcol) in enumerate(row):
+            rx = 34 + ci * 282
+            b.append(f'<rect x="{rx}" y="{ry - 14}" width="268" height="22" rx="3" fill="{PANEL}" stroke="{LINE}"/>')
+            b.append(f'<text x="{rx + 10}" y="{ry + 1}" font-size="11" font-weight="700" fill="{rcol}">{rname}</text>')
+            b.append(f'<text x="{rx + 46}" y="{ry + 1}" font-size="11" fill="{TEXT}">{rval}</text>')
+            if rname == "RIP":
+                b.append(f'<circle cx="{rx + 253}" cy="{ry - 3}" r="3.2" fill="{JMP}" filter="url(#glowR)"><animate attributeName="opacity" values="1;0.15;1" dur="1.05s" repeatCount="indefinite"/></circle>')
+
+    b.append(f'</g><path d="{chamfer(w, h, 12)}" fill="none" stroke="{CFG}" stroke-opacity="0.45" stroke-width="1.2"/>')
+    write("decompile.svg", w, h, "\n".join(b),
+          "Decompiled C pseudocode for hexph4r40h.c interrogate function with anti-debug ptrace check and GDB registers watch pane.",
+          defs)
 
 
-# ───────────────────────────── BUTTONS ─────────────────────────────
-def buttons():
+# ───────────────────────────── PLT / GOT ACTION BUTTONS ─────────────────────────────
+def plt_buttons():
     icon_portfolio = (
-        '<circle cx="32" cy="32" r="10" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<ellipse cx="32" cy="32" rx="4.5" ry="10" fill="none" stroke="{col}" stroke-width="1.5"/>'
-        '<path d="M22.5 32 H41.5 M24 27 H40 M24 37 H40" fill="none" stroke="{col}" stroke-width="1.2"/>'
-    )
-    icon_linkedin = (
-        '<rect x="22" y="22" width="20" height="20" rx="4" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<circle cx="27.5" cy="27.5" r="1.4" fill="{col}"/>'
-        '<path d="M27.5 31 V37.5 M31.5 37.5 V31 M31.5 33.5 C31.5 31 36.5 31 36.5 33.5 V37.5" '
-        'fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
+        '<circle cx="34" cy="34" r="10" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<ellipse cx="34" cy="34" rx="4.5" ry="10" fill="none" stroke="{col}" stroke-width="1.4"/>'
+        '<path d="M24.5 34 H43.5 M26 29 H42 M26 39 H42" fill="none" stroke="{col}" stroke-width="1.2"/>'
     )
     icon_blog = (
-        '<rect x="23" y="21" width="18" height="22" rx="3" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<path d="M27 28 H37 M27 32.5 H37 M27 37 H33" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
+        '<rect x="25" y="23" width="18" height="22" rx="3" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<path d="M29 30 H39 M29 34.5 H39 M29 39 H35" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
+    )
+    icon_linkedin = (
+        '<rect x="24" y="24" width="20" height="20" rx="4" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<circle cx="29.5" cy="29.5" r="1.4" fill="{col}"/>'
+        '<path d="M29.5 33 V39.5 M33.5 39.5 V33 M33.5 35.5 C33.5 33 38.5 33 38.5 35.5 V39.5" '
+        'fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round"/>'
     )
     icon_github = (
-        '<circle cx="28" cy="26" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<circle cx="28" cy="39" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<circle cx="37" cy="31" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
-        '<path d="M28 28.5 V36.5 M28 34.5 C28 32 37 34 37 33.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<circle cx="30" cy="28" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<circle cx="30" cy="41" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<circle cx="39" cy="33" r="2.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
+        '<path d="M30 30.5 V38.5 M30 36.5 C30 34 39 36 39 35.5" fill="none" stroke="{col}" stroke-width="1.8"/>'
     )
     items = [
-        ("btn-portfolio.svg", "PORTFOLIO",  "hexpharoah.dev · full dossier", ORANGE, icon_portfolio),
-        ("btn-blog.svg",      "CASE NOTES", "hexpharoah.info · write-ups",   MANILA, icon_blog),
-        ("btn-linkedin.svg",  "LINKEDIN",   "open a secure channel",         CYAN,   icon_linkedin),
-        ("btn-github.svg",    "GITHUB",     "browse the evidence",           GREEN,  icon_github),
+        ("plt-portfolio.svg", "PLT // PORTFOLIO", "jmp [got.hexpharoah_dev]",  "0x400510", STR, icon_portfolio),
+        ("plt-blog.svg",      "PLT // WRITEUPS",  "jmp [got.hexpharoah_info]", "0x400520", CFG, icon_blog),
+        ("plt-linkedin.svg",  "PLT // LINKEDIN",  "jmp [got.linkedin_in]",     "0x400530", OP,  icon_linkedin),
+        ("plt-github.svg",    "PLT // GITHUB",    "jmp [got.pharoah01]",       "0x400540", SYM, icon_github),
     ]
-    w, h = 436, 66
-    for name, lab, sub, col, ic in items:
-        cid = uid("bt")
+    w, h = 436, 68
+    for name, lab, sub, addr, col, ic in items:
+        cid = uid("pl")
         defs = (
-            f'<clipPath id="{cid}"><rect width="{w}" height="{h}" rx="10"/></clipPath>'
-            f'<linearGradient id="sh{cid}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-            '<stop offset="0.5" stop-color="#fff" stop-opacity="0.14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="{cid}"><path d="{chamfer(w, h, 8)}"/></clipPath>'
+            f'<linearGradient id="sh{cid}" x1="0" x2="1"><stop offset="0" stop-color="{col}" stop-opacity="0"/>'
+            f'<stop offset="0.5" stop-color="{col}" stop-opacity="0.16"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient>'
         )
         body = (
-            f'<g clip-path="url(#{cid})"><rect width="{w}" height="{h}" rx="10" fill="{PANEL}"/>'
+            f'<g clip-path="url(#{cid})"><rect width="{w}" height="{h}" fill="{PANEL}"/>'
             f'<rect width="6" height="{h}" fill="{col}"/>'
             f'{ic.format(col=col)}'
-            f'<text x="58" y="30" font-size="16" font-weight="700" fill="{TEXT}" letter-spacing="2">{lab}</text>'
-            f'<text x="58" y="49" font-size="11.5" fill="{DIM}" letter-spacing="0.8">{esc(sub)}</text>'
-            f'<text x="{w - 28}" y="41" font-size="22" fill="{col}" text-anchor="middle">→'
-            f'<animate attributeName="x" values="{w - 32};{w - 24};{w - 32}" dur="1.4s" repeatCount="indefinite"/></text>'
+            f'<text x="60" y="30" font-size="15" font-weight="700" fill="{TEXT}" letter-spacing="1.6">{lab}</text>'
+            f'<text x="{w - 50}" y="29" font-size="9.5" fill="{col}" text-anchor="end">{addr}@plt</text>'
+            f'<text x="60" y="50" font-size="11" fill="{ADDR}" letter-spacing="0.6">{esc(sub)}</text>'
+            f'<text x="{w - 26}" y="42" font-size="22" fill="{col}" text-anchor="middle">→'
+            f'<animate attributeName="x" values="{w - 30};{w - 22};{w - 30}" dur="1.4s" repeatCount="indefinite"/></text>'
             f'<rect x="-110" y="0" width="90" height="{h}" fill="url(#sh{cid})" transform="skewX(-20)">'
-            f'<animate attributeName="x" values="-110;{w + 80}" dur="3.6s" repeatCount="indefinite"/></rect>'
-            f'</g><rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{col}" stroke-opacity="0.65"/>'
+            f'<animate attributeName="x" values="-110;{w + 80}" dur="3.4s" repeatCount="indefinite"/></rect>'
+            f'</g><path d="{chamfer(w, h, 8)}" fill="none" stroke="{col}" stroke-opacity="0.72" stroke-width="1.2"/>'
         )
-        write(name, w, h, body, f"{lab.title()}: {sub}", defs)
+        write(name, w, h, body, f"{lab}: {sub}", defs)
 
 
-# ───────────────────────────── EASTER EGG ─────────────────────────────
-def egg():
-    rng = random.Random(7)
+# ───────────────────────────── EASTER EGG: .secret XOR STUB ─────────────────────────────
+def secret_stub():
+    rng = random.Random(1337)
+    xor_key = 0x37
+    real_plain = b"FLAG{r3v3rs3_3ng1n33r_0x37}"
+    real_enc = bytes(c ^ xor_key for c in real_plain)
+    assert bytes(c ^ xor_key for c in real_enc) == real_plain
+
+    decoy1 = b"FLAG{n0t_th1s_0n3}"
+    decoy2 = b"FLAG{n1c3_try}"
+
     data = bytearray(rng.randrange(256) for _ in range(160))
-    decoy1, real, decoy2 = b"FLAG{n0t_th1s_0n3}", b"FLAG{y0u_f0und_th3_3nv3l0p3}", b"FLAG{n1c3_try}"
-    data[20:20 + len(decoy1)] = decoy1
-    data[78:78 + len(real)] = real
-    data[134:134 + len(decoy2)] = decoy2
-    real_rows = set(range(78 // 16, (78 + len(real) - 1) // 16 + 1))
+    data[18:18 + len(decoy1)] = decoy1
+    data[66:66 + len(real_enc)] = real_enc
+    data[132:132 + len(decoy2)] = decoy2
+    real_rows = set(range(66 // 16, (66 + len(real_enc) - 1) // 16 + 1))
 
-    h = 70 + 10 * 22 + 54
-    defs = ""
-    b = [f'<rect width="900" height="{h}" rx="12" fill="{BG}" stroke="{LINE}"/>']
-    b.append(f'<text x="28" y="32" font-size="13" font-weight="700" fill="{RED}" letter-spacing="2">EXHIBIT #000 · RAW STREAM CAPTURE · 3 FLAGS DETECTED · 1 REAL</text>')
-    b.append(f'<text x="872" y="32" font-size="11" fill="{DIM}" text-anchor="end" letter-spacing="1.5">OFFSET 0x00..0x9F</text>')
-    b.append(f'<rect x="0" y="44" width="900" height="1" fill="{LINE}"/>')
+    w, h = 900, 424
+    defs = cyber_defs(w, h) + f'<clipPath id="xframe"><path d="{chamfer(w, h, 12)}"/></clipPath>'
+    defs += f'<pattern id="xhaz" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="12" fill="{JMP}" fill-opacity="0.28"/></pattern>'
+    b = [f'<g clip-path="url(#xframe)"><rect width="{w}" height="{h}" fill="{BG}"/><rect width="{w}" height="{h}" fill="url(#crt)"/>']
+
+    b.append(f'<rect x="0" y="0" width="900" height="42" fill="{BAR}"/>')
+    b.append(f'<rect x="0" y="0" width="38" height="42" fill="url(#xhaz)"/>')
+    b.append(f'<rect x="0" y="42" width="900" height="1" fill="{LINE}"/>')
+    b.append(f'<text x="48" y="26" font-size="12" font-weight="700" fill="{JMP}" letter-spacing="1.4" filter="url(#glowR)">SECTION .secret · 0xCC INT3 TRAP · SINGLE-BYTE XOR</text>')
+    b.append(f'<text x="876" y="26" font-size="10.2" fill="{STR}" text-anchor="end">ENTROPY: 7.81 · HIGH</text>')
+
+    stub = [
+        ("4060a0", "lea", "rdi, [0x406042]",        "; ptr -> encrypted blob (27 bytes)"),
+        ("4060a7", "xor", "ecx, ecx",               "; index i = 0"),
+        ("4060a9", "xor", "byte [rdi+rcx], 0x37",   "; <-- decode routine"),
+        ("4060ad", "inc", "rcx; cmp rcx, 0x1b; jl", "; loop back to 0x4060a9"),
+    ]
+    b.append(f'<rect x="24" y="56" width="852" height="86" rx="4" fill="{PANEL}" stroke="{JMP}" stroke-opacity="0.45"/>')
+    for si, (sa, sm, so, sc) in enumerate(stub):
+        sy = 77 + si * 18
+        b.append(
+            f'<text xml:space="preserve" x="38" y="{sy}" font-size="11.5">'
+            f'<tspan fill="{ADDR}">{sa}:</tspan>  '
+            f'<tspan fill="{OP}" font-weight="700">{sm:<4}</tspan> '
+            f'<tspan fill="{SYM if si == 2 else TEXT}">{esc(so):<25}</tspan>'
+            f'<tspan fill="{CFG}">{esc(sc)}</tspan></text>'
+        )
 
     for i in range(10):
-        y = 74 + i * 22
+        y = 172 + i * 21
         chunk = data[i * 16:(i + 1) * 16]
         hx = " ".join(f"{c:02x}" for c in chunk)
         asc = "".join(chr(c) if 32 <= c < 127 else "." for c in chunk)
         if i in real_rows:
-            b.append(f'<rect x="28" y="{y - 15}" width="844" height="20" rx="3" fill="{GREEN}" opacity="0.1"><animate attributeName="opacity" values="0.05;0.18;0.05" dur="1.8s" repeatCount="indefinite"/></rect>')
-        cid, d = reveal_once(28, y - 16, 844, 22, 0.1 + i * 0.08, 0.3)
+            b.append(f'<rect x="24" y="{y - 14}" width="852" height="19" rx="2" fill="{SYM}" opacity="0.1"><animate attributeName="opacity" values="0.06;0.2;0.06" dur="1.6s" repeatCount="indefinite"/></rect>')
+        cid, d = reveal_once(24, y - 15, 852, 21, 0.08 + i * 0.055, 0.26)
         defs += d
-        col = GREEN if i in real_rows else DIM
-        b.append(f'<g clip-path="url(#{cid})"><text xml:space="preserve" x="40" y="{y}" font-size="13" fill="{col}">{i * 16:08x}  {hx}  |{esc(asc)}|</text></g>')
+        col = SYM if i in real_rows else ADDR
+        b.append(f'<g clip-path="url(#{cid})"><text xml:space="preserve" x="38" y="{y}" font-size="12.5" fill="{col}">004060{i * 16:02x}  {hx}  |{esc(asc)}|</text></g>')
 
-    b.append(f'<rect x="28" y="{h - 42}" width="844" height="1" fill="{LINE}"/>')
-    b.append(f'<text x="40" y="{h - 18}" font-size="12" fill="{MANILA}">// you opened it. no half measures. the real one is never where the stream says it is.</text>')
-    write("evidence.svg", 900, h, "\n".join(b),
-          "Exhibit 000, raw stream capture. Three flags detected, one real, two decoys. You opened it. No half measures.", defs)
+    b.append(f'<line x1="24" y1="382" x2="876" y2="382" stroke="{LINE}"/>')
+    b.append(f'<text x="38" y="405" font-size="11.5" fill="{STR}">// hint: plaintext flags are decoys. xor the highlighted bytes at 0x406042 with 0x37.</text>')
+    b.append(f'</g><path d="{chamfer(w, h, 12)}" fill="none" stroke="{JMP}" stroke-opacity="0.55" stroke-width="1.2"/>')
+    write("secret-stub.svg", w, h, "\n".join(b),
+          "Section .secret INT3 trap containing a single-byte XOR decode stub (key 0x37) and hex dump with two decoy flags and one XOR-encoded real flag.",
+          defs)
 
 
-# ───────────────────────────── END CREDITS ─────────────────────────────
-def footer():
-    h = 240
+# ───────────────────────────── FOOTER: .fini_array ─────────────────────────────
+def fini():
+    w, h = 900, 240
     step = 56
-    block_h = len(CREDITS) * step + 72
+    block_h = len(DTORS) * step + 72
 
-    def credit_block(y_offset):
+    def block(y_offset):
         items = []
         y = y_offset
-        for role, name in CREDITS:
-            items.append(f'<text x="450" y="{y}" font-size="11" fill="{DIM}" text-anchor="middle" letter-spacing="3">{esc(role)}</text>')
-            items.append(f'<text x="450" y="{y + 22}" font-size="18" font-weight="700" fill="{TEXT}" text-anchor="middle" letter-spacing="1">{esc(name)}</text>')
+        for dsym, role, val in DTORS:
+            items.append(f'<text x="450" y="{y}" font-size="10.5" fill="{ADDR}" text-anchor="middle" letter-spacing="2.2"><tspan fill="{OP}">{dsym}</tspan>  //  {esc(role)}</text>')
+            items.append(f'<text x="450" y="{y + 22}" font-size="17" font-weight="700" fill="{TEXT}" text-anchor="middle" letter-spacing="0.8">{esc(val)}</text>')
             y += step
-        items.append(f'<text x="450" y="{y + 18}" font-size="14" font-weight="700" fill="{GREEN}" text-anchor="middle" letter-spacing="2">BREAKING THE CODE TO PROTECT THE WORLD.</text>')
+        items.append(f'<text x="450" y="{y + 18}" font-size="13.5" font-weight="700" fill="{SYM}" text-anchor="middle" letter-spacing="1.6" filter="url(#glowG)">// ptrace detach — BREAK THE CODE, PROTECT THE WORLD</text>')
         return "".join(items)
 
-    stream = credit_block(78) + credit_block(78 + block_h)
-
+    stream = block(78) + block(78 + block_h)
     defs = (
-        f'<clipPath id="fc"><rect x="0" y="0" width="900" height="{h}" rx="12"/></clipPath>'
-        f'<linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
-        f'<linearGradient id="fb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
+        cyber_defs(w, h)
+        + f'<clipPath id="fc"><path d="{chamfer(w, h, 12)}"/></clipPath>'
+        + f'<linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
+        + f'<linearGradient id="fb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>'
     )
     body = (
-        f'<g clip-path="url(#fc)"><rect width="900" height="{h}" fill="{BG}"/>'
+        f'<g clip-path="url(#fc)"><rect width="{w}" height="{h}" fill="{BG}"/><rect width="{w}" height="{h}" fill="url(#crt)"/>'
         f'<g><animateTransform attributeName="transform" type="translate" from="0 0" to="0 -{block_h}" dur="18s" repeatCount="indefinite"/>{stream}</g>'
-        f'<rect width="900" height="64" fill="url(#ft)"/><rect y="{h - 56}" width="900" height="56" fill="url(#fb)"/>'
-        f'<text x="28" y="28" font-size="12" font-weight="700" fill="{MANILA}" letter-spacing="3">END CREDITS</text>'
-        f'<text x="872" y="28" font-size="12" font-weight="700" fill="{RED}" text-anchor="end" letter-spacing="3">CASE STATUS: OPEN</text>'
-        f'</g><rect x="0.5" y="0.5" width="899" height="{h - 1}" rx="12" fill="none" stroke="{LINE}"/>'
+        f'<rect width="900" height="62" fill="url(#ft)"/><rect y="{h - 54}" width="900" height="54" fill="url(#fb)"/>'
+        f'<text x="26" y="28" font-size="11.5" font-weight="700" fill="{STR}" letter-spacing="2.2">.fini_array</text>'
+        f'<text x="874" y="28" font-size="11" font-weight="700" fill="{SYM}" text-anchor="end" letter-spacing="1.8" filter="url(#glowG)">PID 1337 · RESIDENT</text>'
+        f'</g><path d="{chamfer(w, h, 12)}" fill="none" stroke="{LINE}" stroke-width="1.2"/>'
     )
-    write("footer.svg", 900, h, body, "End credits. Directed by HexPh4r40h. Case status open. Breaking the code to protect the world.", defs)
+    write("fini.svg", w, h, body,
+          "Section .fini_array teardown credits for Elavarasan Thandapani (HexPh4r40h). Portfolio hexpharoah.dev. PID 1337 resident.",
+          defs)
 
 
 # ───────────────────────────── RUN ─────────────────────────────
 if __name__ == "__main__":
     hero()
-    for slug, num, title, sub in [
-        ("subject",      "I",   "THE SUBJECT",  "// identity confirmed"),
-        ("locker",       "II",  "THE LOCKER",   "// clearance levels"),
-        ("exhibits",     "III", "THE EXHIBITS", "// real ops & platforms"),
-        ("notes",        "IV",  "FIELD NOTES",  "// transcript recovered"),
-        ("surveillance", "V",   "SURVEILLANCE", "// live monitoring"),
+    for slug, tag, title, sub, acc in [
+        ("text",      "0x01 · .text",     "DISASSEMBLY",   "// _start -> sym.main",         OP),
+        ("symtab",    "0x02 · .symtab",   "SYMBOL TABLE",  "// dynamic imports & entropy",  SYM),
+        ("callgraph", "0x03 · CALLGRAPH", "SUBROUTINES",   "// real binaries & platforms",  STR),
+        ("rodata",    "0x04 · .rodata",   "DECOMPILED",    "// hexph4r40h.c + gdb regs",    CFG),
+        ("ptrace",    "0x05 · ptrace",    "TELEMETRY",     "// live runtime monitoring",    JMP),
     ]:
-        chapter(slug, num, title, sub, light=False)
-        chapter(slug, num, title, sub, light=True)
-    subject()
-    locker()
-    exhibit_cards()
-    notes()
-    buttons()
-    egg()
-    footer()
+        section(slug, tag, title, sub, accent=acc, light=False)
+        section(slug, tag, title, sub, accent=acc, light=True)
+    profile()
+    symtab()
+    callgraph_cards()
+    decompile()
+    plt_buttons()
+    secret_stub()
+    fini()
     print("done →", OUT)

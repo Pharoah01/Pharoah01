@@ -1,78 +1,78 @@
 <div align="center">
 
-<img src="assets/forensic/hero.svg" width="100%" alt="Case File No. 0x50483430. Elavarasan Thandapani, alias HexPh4r40h: security engineer, DevOps, reverse engineer. Status active. Classified.">
+<img src="assets/re/elf_header.svg" width="100%" alt="ELF64 header for hexph4r40h.elf, unstripped x86-64/ARM64 binary. Elavarasan Thandapani, Security Engineer, DevOps, Reverse Engineer. hexpharoah.dev.">
 
-<img src="https://komarev.com/ghpvc/?username=Pharoah01&label=FILE%20ACCESSES&color=b62324&style=for-the-badge&labelColor=0b0f14" alt="File accesses">
-<img src="https://img.shields.io/badge/STATUS-ACTIVE-1a7f37?style=for-the-badge&labelColor=0b0f14" alt="Status: active">
-<img src="https://img.shields.io/badge/FOCUS-SEC%20ENG%20%26%20DEVOPS-9e6a03?style=for-the-badge&labelColor=0b0f14" alt="Focus: Security Engineering and DevOps">
-<a href="https://hexpharoah.dev"><img src="https://img.shields.io/badge/PORTFOLIO-hexpharoah.dev-bc4c00?style=for-the-badge&labelColor=0b0f14" alt="Portfolio: hexpharoah.dev"></a>
+<img src="https://komarev.com/ghpvc/?username=Pharoah01&label=EXECS&color=ff2e63&style=for-the-badge&labelColor=06090e" alt="Profile executions">
+<img src="https://img.shields.io/badge/BINARY-UNSTRIPPED-0d7a52?style=for-the-badge&labelColor=06090e" alt="Binary: unstripped">
+<img src="https://img.shields.io/badge/ARCH-x86--64%20%7C%20ARM64-0284c7?style=for-the-badge&labelColor=06090e" alt="Architecture: x86-64 and ARM64">
+<a href="https://hexpharoah.dev"><img src="https://img.shields.io/badge/PORTFOLIO-hexpharoah.dev-b45309?style=for-the-badge&labelColor=06090e" alt="Portfolio: hexpharoah.dev"></a>
 
 <br><br>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/forensic/chap-subject-light.svg"><img src="assets/forensic/chap-subject.svg" width="100%" alt="Chapter I: The Subject"></picture>
-<img src="assets/forensic/subject.svg" width="100%" alt="Case file 001, subject profile. Elavarasan Thandapani, HexPh4r40h. Sathyabama Institute of Science and Technology, B.E. CSE Cyber Security, CGPA 8.66. OWASP Sathyabama Student Chapter Lead.">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-text-light.svg"><img src="assets/re/sec-text.svg" width="100%" alt="0x01 .text: Disassembly"></picture>
+<img src="assets/re/profile.svg" width="100%" alt="Disassembly and control-flow graph for hexph4r40h.elf main. Elavarasan Thandapani, Sathyabama Institute B.E. CSE Cyber Security, CGPA 8.66, OWASP Sathyabama Chapter Lead.">
 
 <br>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/forensic/chap-locker-light.svg"><img src="assets/forensic/chap-locker.svg" width="100%" alt="Chapter II: The Locker"></picture>
-<img src="assets/forensic/locker.svg" width="100%" alt="Skill clearance levels. Level 5 Security and RE: Python, OWASP/VAPT, Ghidra, Binary Ninja, Binary Pwn. Level 4 Cloud and Ops: Docker/K8s, AWS EC2, Nginx/Traefik, Linux/Bash, Prometheus. Level 3 Full-Stack: FastAPI, Node.js/TS, Django/DRF, React, PostgreSQL/Redis. Level 2 Net and Wireless: Wireshark, Nmap, 802.11/WIDPS, Raspberry Pi 5, JWT/RBAC.">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-symtab-light.svg"><img src="assets/re/sec-symtab.svg" width="100%" alt="0x02 .symtab: Symbol Table"></picture>
+<img src="assets/re/symtab.svg" width="100%" alt="ELF Symbol Table. .sec_re: Python, OWASP/VAPT, Ghidra, Binary Ninja, Binary Pwn. .devops: Docker/K8s, AWS EC2, Nginx/Traefik, Linux/Bash, Prometheus. .webapi: FastAPI, Node.js/TS, Django/DRF, React, Postgres/Redis. .net_rf: Wireshark, Nmap, 802.11/WIDPS, RPi 5, JWT/RBAC.">
 
 <br>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/forensic/chap-exhibits-light.svg"><img src="assets/forensic/chap-exhibits.svg" width="100%" alt="Chapter III: The Exhibits"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-callgraph-light.svg"><img src="assets/re/sec-callgraph.svg" width="100%" alt="0x03 CALLGRAPH: Subroutines"></picture>
 
 </div>
 
-<!-- EXHIBITS:START -->
+<!-- CALLGRAPH:START -->
 
 <p align="center">
-  <a href="https://github.com/Pharoah01/Saptara"><img src="assets/forensic/exhibit-01.svg" width="31.5%" alt="Exhibit 01: Saptara VAPT Suite"></a>&nbsp;<a href="https://github.com/Ashwath-001/widps"><img src="assets/forensic/exhibit-02.svg" width="31.5%" alt="Exhibit 02: WIDPS 802.11 Intrusion Detection System"></a>&nbsp;<a href="https://github.com/Pharoah01/Project-HTP"><img src="assets/forensic/exhibit-03.svg" width="31.5%" alt="Exhibit 03: HackThePlanet Event Operations Platform"></a>
+  <a href="https://github.com/Pharoah01/Saptara"><img src="assets/re/fn-01.svg" width="31.5%" alt="sym.saptara() — 4-service FastAPI VAPT scanner"></a>&nbsp;<a href="https://github.com/Ashwath-001/widps"><img src="assets/re/fn-02.svg" width="31.5%" alt="sym.widps() — 802.11 wireless IDS on Raspberry Pi 5"></a>&nbsp;<a href="https://github.com/Pharoah01/Project-HTP"><img src="assets/re/fn-03.svg" width="31.5%" alt="sym.hacktheplanet() — Hackathon ops platform"></a>
 </p>
 
 <div align="center">
 <details>
-<summary><kbd>&nbsp;▼&nbsp; OPEN THE FULL EVIDENCE LOCKER &nbsp;▼&nbsp;</kbd> &nbsp;<sub>+3 more exhibits, 1 still classified</sub></summary>
+<summary><kbd>&nbsp;▼&nbsp; EXPAND CALL GRAPH (3 more xrefs) &nbsp;▼&nbsp;</kbd> &nbsp;<sub>1 packed stub remaining</sub></summary>
 
 <p align="center">
-  <a href="https://github.com/Pharoah01/misfitbattle"><img src="assets/forensic/exhibit-04.svg" width="31.5%" alt="Exhibit 04: MisfitBattle CSS Arena"></a>&nbsp;<a href="https://github.com/Pharoah01?tab=repositories"><img src="assets/forensic/exhibit-05.svg" width="31.5%" alt="Exhibit 05: OWASP Sathyabama Chapter Ops"></a>&nbsp;<a href="https://github.com/Pharoah01?tab=repositories"><img src="assets/forensic/exhibit-06.svg" width="31.5%" alt="Exhibit 06: Operation 0x06, classified"></a>
+  <a href="https://github.com/Pharoah01/misfitbattle"><img src="assets/re/fn-04.svg" width="31.5%" alt="sym.misfitbattle() — CSS competition engine"></a>&nbsp;<a href="https://github.com/Pharoah01?tab=repositories"><img src="assets/re/fn-05.svg" width="31.5%" alt="sym.owasp_ops() — OWASP Sathyabama CTF infra"></a>&nbsp;<a href="https://github.com/Pharoah01?tab=repositories"><img src="assets/re/fn-06.svg" width="31.5%" alt="sub_401e40() — packed RE research"></a>
 </p>
 
 </details>
 </div>
 
-<!-- EXHIBITS:END -->
+<!-- CALLGRAPH:END -->
 
 <div align="center">
 
 <br>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/forensic/chap-notes-light.svg"><img src="assets/forensic/chap-notes.svg" width="100%" alt="Chapter IV: Field Notes"></picture>
-<img src="assets/forensic/notes.svg" width="100%" alt="Interview transcript. Investigator: What do you hide inside encrypted network streams? HexPh4r40h: Real flags. And decoys. Just to see who finds them. Investigator: How long do your challenges usually hold people? HexPh4r40h: Days. I enjoy every second of it. Investigator: Why do you break and build systems? HexPh4r40h: Break code to harden it. Ship platforms that survive.">
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-rodata-light.svg"><img src="assets/re/sec-rodata.svg" width="100%" alt="0x04 .rodata: Decompiled"></picture>
+<img src="assets/re/decompile.svg" width="100%" alt="Decompiled C pseudocode for hexph4r40h.c interrogate function with GDB registers watch pane.">
 
 <br>
 
 <p align="center">
-  <a href="https://hexpharoah.dev"><img src="assets/forensic/btn-portfolio.svg" width="48%" alt="Portfolio: hexpharoah.dev"></a>&nbsp;&nbsp;<a href="https://hexpharoah.info/posts/"><img src="assets/forensic/btn-blog.svg" width="48%" alt="Case notes: read the write-ups"></a>
+  <a href="https://hexpharoah.dev"><img src="assets/re/plt-portfolio.svg" width="48%" alt="PLT Portfolio: hexpharoah.dev"></a>&nbsp;&nbsp;<a href="https://hexpharoah.info/posts/"><img src="assets/re/plt-blog.svg" width="48%" alt="PLT Writeups: hexpharoah.info"></a>
   <br>
-  <a href="https://www.linkedin.com/in/elavarasan-t-a5971b2a5"><img src="assets/forensic/btn-linkedin.svg" width="48%" alt="LinkedIn: open a secure channel"></a>&nbsp;&nbsp;<a href="https://github.com/Pharoah01"><img src="assets/forensic/btn-github.svg" width="48%" alt="GitHub: browse the evidence"></a>
+  <a href="https://www.linkedin.com/in/elavarasan-t-a5971b2a5"><img src="assets/re/plt-linkedin.svg" width="48%" alt="PLT LinkedIn: open a secure channel"></a>&nbsp;&nbsp;<a href="https://github.com/Pharoah01"><img src="assets/re/plt-github.svg" width="48%" alt="PLT GitHub: Pharoah01"></a>
 </p>
 
 <br>
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/forensic/chap-surveillance-light.svg"><img src="assets/forensic/chap-surveillance.svg" width="100%" alt="Chapter V: Surveillance"></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="assets/re/sec-ptrace-light.svg"><img src="assets/re/sec-ptrace.svg" width="100%" alt="0x05 ptrace: Telemetry"></picture>
 
-<img src="https://streak-stats.demolab.com/?user=Pharoah01&hide_border=false&border_radius=10&background=0b0f14&ring=ff4d4d&fire=ffb000&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=39ff88&sideLabels=7d8590&dates=7d8590&stroke=263241&border=263241" width="64%" alt="Contribution streak">
+<img src="https://streak-stats.demolab.com/?user=Pharoah01&hide_border=false&border_radius=6&background=06090e&ring=ff2e63&fire=fbbf24&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=00ff9c&sideLabels=5c6f84&dates=5c6f84&stroke=1e2d3f&border=1e2d3f" width="64%" alt="Contribution streak">
 
 <br>
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&hide_border=false&border_color=263241&border_radius=10&include_all_commits=true&count_private=true&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9&icon_color=39ff88" alt="GitHub stats">
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&hide_border=false&border_color=263241&border_radius=10&bg_color=0b0f14&title_color=ff4d4d&text_color=c9d1d9" alt="Top languages">
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=Pharoah01&show_icons=true&hide_border=false&border_color=1e2d3f&border_radius=6&include_all_commits=true&count_private=true&bg_color=06090e&title_color=38bdf8&text_color=e6edf3&icon_color=00ff9c" alt="GitHub stats">
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pharoah01&layout=compact&hide_border=false&border_color=1e2d3f&border_radius=6&bg_color=06090e&title_color=38bdf8&text_color=e6edf3" alt="Top languages">
 
 <br><br>
 
 <details>
-<summary><kbd>&nbsp;🔒&nbsp; do NOT open this&nbsp;</kbd></summary>
+<summary><kbd>&nbsp;0xCC · INT3 — breakpoint hit (do NOT step into)&nbsp;</kbd></summary>
 <br>
-<img src="assets/forensic/evidence.svg" width="100%" alt="Exhibit 000, raw stream capture. Three flags detected, one real, two decoys. You opened it. No half measures.">
+<img src="assets/re/secret-stub.svg" width="100%" alt="Section .secret INT3 trap containing a single-byte XOR decode stub (key 0x37) and hex dump with two decoy flags and one XOR-encoded real flag.">
 </details>
 
 <br>
 
-<img src="assets/forensic/footer.svg" width="100%" alt="End credits. Subject Elavarasan Thandapani, HexPh4r40h. Case status open. Breaking the code to protect the world.">
+<img src="assets/re/fini.svg" width="100%" alt="Section .fini_array teardown credits for Elavarasan Thandapani (HexPh4r40h). Portfolio hexpharoah.dev. PID 1337 still running.">
 
 </div>

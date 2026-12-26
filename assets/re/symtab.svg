@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="442" viewBox="0 0 900 442" role="img" aria-label="ELF Symbol Table. .sec_re: Python, OWASP/VAPT, Ghidra, Binary Ninja, Binary Pwn. .devops: Docker/K8s, AWS EC2, Nginx/Traefik, Linux/Bash, Prometheus. .webapi: FastAPI, Node.js/TS, Django/DRF, React, Postgres/Redis. .net_rf: Wireshark, Nmap, 802.11/WIDPS, RPi 5, JWT/RBAC.">
+<defs><pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.24"/></pattern><pattern id="hexgrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#101b29" stroke-width="1"/></pattern><filter id="glowG" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glowR" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glowB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="sframe"><path d="M12 0 H888 L900 12 V430 L888 442 H12 L0 430 V12 Z"/></clipPath></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+<g clip-path="url(#sframe)"><rect width="900" height="442" fill="#06090e"/><rect width="900" height="442" fill="url(#crt)"/>
+<rect x="0" y="0" width="900" height="42" fill="#111b27"/><rect x="0" y="42" width="900" height="1" fill="#1e2d3f"/>
+<rect x="0" y="0" width="6" height="42" fill="#00ff9c"/>
+<text x="22" y="26" font-size="12" font-weight="700" fill="#fbbf24" letter-spacing="1.4">$ readelf -sW --demangle hexph4r40h.elf</text>
+<text x="876" y="26" font-size="10.5" fill="#00ff9c" text-anchor="end" letter-spacing="1.2">20 EXPORTED · GOT/PLT READY</text>
+<text x="34" y="68" font-size="10" font-weight="700" fill="#5c6f84" letter-spacing="1.2">VADDR / SHNDX</text><text x="134" y="68" font-size="10" font-weight="700" fill="#5c6f84" letter-spacing="1.2">BIND / H</text><text x="246" y="68" font-size="10" font-weight="700" fill="#5c6f84" letter-spacing="1.2">SYMBOLS &amp; DYNAMIC IMPORTS</text>
+<rect x="20" y="76" width="860" height="1" fill="#1e2d3f"/>
+<rect x="20" y="88" width="860" height="72" rx="4" fill="#0b1119" stroke="#1e2d3f"/>
+<rect x="20" y="88" width="5" height="72" fill="#00ff9c"/>
+<text x="34" y="115" font-size="11.5" font-weight="700" fill="#38bdf8">0x00402000</text>
+<text x="34" y="133" font-size="10.5" fill="#00ff9c" letter-spacing="0.7">.sec_re</text>
+<rect x="34" y="142" width="9" height="4" rx="1" fill="#00ff9c" filter="url(#glowG)"/>
+<rect x="46" y="142" width="9" height="4" rx="1" fill="#00ff9c" filter="url(#glowG)"/>
+<rect x="58" y="142" width="9" height="4" rx="1" fill="#00ff9c" filter="url(#glowG)"/>
+<rect x="70" y="142" width="9" height="4" rx="1" fill="#00ff9c" filter="url(#glowG)"/>
+<rect x="82" y="142" width="9" height="4" rx="1" fill="#00ff9c" filter="url(#glowG)"/>
+<text x="134" y="115" font-size="11" font-weight="700" fill="#e6edf3">GLOBAL</text>
+<text x="134" y="133" font-size="10" fill="#5c6f84">STT_FUNC</text>
+<text x="134" y="149" font-size="10" fill="#fbbf24">H:6.84</text>
+<line x1="228" y1="100" x2="228" y2="148" stroke="#1e2d3f"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.10s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.10s" dur="0.3s" fill="freeze"/><rect x="244" y="108" width="69" height="32" rx="3" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.72"/><text x="278" y="128" font-size="12" fill="#e6edf3" text-anchor="middle">Python</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.15s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.15s" dur="0.3s" fill="freeze"/><rect x="321" y="108" width="100" height="32" rx="3" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.72"/><text x="371" y="128" font-size="12" fill="#e6edf3" text-anchor="middle">OWASP/VAPT</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.20s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.20s" dur="0.3s" fill="freeze"/><rect x="429" y="108" width="69" height="32" rx="3" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.72"/><text x="464" y="128" font-size="12" fill="#e6edf3" text-anchor="middle">Ghidra</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.25s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.25s" dur="0.3s" fill="freeze"/><rect x="506" y="108" width="115" height="32" rx="3" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.72"/><text x="564" y="128" font-size="12" fill="#e6edf3" text-anchor="middle">Binary Ninja</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.30s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.30s" dur="0.3s" fill="freeze"/><rect x="629" y="108" width="100" height="32" rx="3" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.72"/><text x="679" y="128" font-size="12" fill="#e6edf3" text-anchor="middle">Binary Pwn</text></g>
+<rect x="20" y="172" width="860" height="72" rx="4" fill="#0b1119" stroke="#1e2d3f"/>
+<rect x="20" y="172" width="5" height="72" fill="#38bdf8"/>
+<text x="34" y="199" font-size="11.5" font-weight="700" fill="#38bdf8">0x00403000</text>
+<text x="34" y="217" font-size="10.5" fill="#38bdf8" letter-spacing="0.7">.devops</text>
+<rect x="34" y="226" width="9" height="4" rx="1" fill="#38bdf8"/>
+<rect x="46" y="226" width="9" height="4" rx="1" fill="#38bdf8"/>
+<rect x="58" y="226" width="9" height="4" rx="1" fill="#38bdf8"/>
+<rect x="70" y="226" width="9" height="4" rx="1" fill="#38bdf8"/>
+<rect x="82" y="226" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<text x="134" y="199" font-size="11" font-weight="700" fill="#e6edf3">GLOBAL</text>
+<text x="134" y="217" font-size="10" fill="#5c6f84">STT_FUNC</text>
+<text x="134" y="233" font-size="10" fill="#fbbf24">H:5.92</text>
+<line x1="228" y1="184" x2="228" y2="232" stroke="#1e2d3f"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.24s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.24s" dur="0.3s" fill="freeze"/><rect x="244" y="192" width="100" height="32" rx="3" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.72"/><text x="294" y="212" font-size="12" fill="#e6edf3" text-anchor="middle">Docker/K8s</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.29s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.29s" dur="0.3s" fill="freeze"/><rect x="352" y="192" width="77" height="32" rx="3" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.72"/><text x="390" y="212" font-size="12" fill="#e6edf3" text-anchor="middle">AWS EC2</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.34s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.34s" dur="0.3s" fill="freeze"/><rect x="437" y="192" width="122" height="32" rx="3" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.72"/><text x="498" y="212" font-size="12" fill="#e6edf3" text-anchor="middle">Nginx/Traefik</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.39s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.39s" dur="0.3s" fill="freeze"/><rect x="567" y="192" width="100" height="32" rx="3" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.72"/><text x="617" y="212" font-size="12" fill="#e6edf3" text-anchor="middle">Linux/Bash</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.44s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.44s" dur="0.3s" fill="freeze"/><rect x="675" y="192" width="100" height="32" rx="3" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.72"/><text x="725" y="212" font-size="12" fill="#e6edf3" text-anchor="middle">Prometheus</text></g>
+<rect x="20" y="256" width="860" height="72" rx="4" fill="#0b1119" stroke="#1e2d3f"/>
+<rect x="20" y="256" width="5" height="72" fill="#fbbf24"/>
+<text x="34" y="283" font-size="11.5" font-weight="700" fill="#38bdf8">0x00404000</text>
+<text x="34" y="301" font-size="10.5" fill="#fbbf24" letter-spacing="0.7">.webapi</text>
+<rect x="34" y="310" width="9" height="4" rx="1" fill="#fbbf24"/>
+<rect x="46" y="310" width="9" height="4" rx="1" fill="#fbbf24"/>
+<rect x="58" y="310" width="9" height="4" rx="1" fill="#fbbf24"/>
+<rect x="70" y="310" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<rect x="82" y="310" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<text x="134" y="283" font-size="11" font-weight="700" fill="#e6edf3">GLOBAL</text>
+<text x="134" y="301" font-size="10" fill="#5c6f84">STT_OBJ</text>
+<text x="134" y="317" font-size="10" fill="#fbbf24">H:5.18</text>
+<line x1="228" y1="268" x2="228" y2="316" stroke="#1e2d3f"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.38s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.38s" dur="0.3s" fill="freeze"/><rect x="244" y="276" width="77" height="32" rx="3" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.72"/><text x="282" y="296" font-size="12" fill="#e6edf3" text-anchor="middle">FastAPI</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.43s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.43s" dur="0.3s" fill="freeze"/><rect x="329" y="276" width="100" height="32" rx="3" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.72"/><text x="379" y="296" font-size="12" fill="#e6edf3" text-anchor="middle">Node.js/TS</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.48s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.48s" dur="0.3s" fill="freeze"/><rect x="437" y="276" width="100" height="32" rx="3" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.72"/><text x="487" y="296" font-size="12" fill="#e6edf3" text-anchor="middle">Django/DRF</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.53s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.53s" dur="0.3s" fill="freeze"/><rect x="545" y="276" width="62" height="32" rx="3" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.72"/><text x="576" y="296" font-size="12" fill="#e6edf3" text-anchor="middle">React</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.58s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.58s" dur="0.3s" fill="freeze"/><rect x="615" y="276" width="130" height="32" rx="3" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.72"/><text x="680" y="296" font-size="12" fill="#e6edf3" text-anchor="middle">Postgres/Redis</text></g>
+<rect x="20" y="340" width="860" height="72" rx="4" fill="#0b1119" stroke="#1e2d3f"/>
+<rect x="20" y="340" width="5" height="72" fill="#c084fc"/>
+<text x="34" y="367" font-size="11.5" font-weight="700" fill="#38bdf8">0x00405000</text>
+<text x="34" y="385" font-size="10.5" fill="#c084fc" letter-spacing="0.7">.net_rf</text>
+<rect x="34" y="394" width="9" height="4" rx="1" fill="#c084fc"/>
+<rect x="46" y="394" width="9" height="4" rx="1" fill="#c084fc"/>
+<rect x="58" y="394" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<rect x="70" y="394" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<rect x="82" y="394" width="9" height="4" rx="1" fill="#1e2d3f"/>
+<text x="134" y="367" font-size="11" font-weight="700" fill="#e6edf3">WEAK</text>
+<text x="134" y="385" font-size="10" fill="#5c6f84">STT_FUNC</text>
+<text x="134" y="401" font-size="10" fill="#fbbf24">H:6.41</text>
+<line x1="228" y1="352" x2="228" y2="400" stroke="#1e2d3f"/>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.52s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.52s" dur="0.3s" fill="freeze"/><rect x="244" y="360" width="92" height="32" rx="3" fill="#06090e" stroke="#c084fc" stroke-opacity="0.72"/><text x="290" y="380" font-size="12" fill="#e6edf3" text-anchor="middle">Wireshark</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.57s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.57s" dur="0.3s" fill="freeze"/><rect x="344" y="360" width="54" height="32" rx="3" fill="#06090e" stroke="#c084fc" stroke-opacity="0.72"/><text x="371" y="380" font-size="12" fill="#e6edf3" text-anchor="middle">Nmap</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.62s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.62s" dur="0.3s" fill="freeze"/><rect x="406" y="360" width="115" height="32" rx="3" fill="#06090e" stroke="#c084fc" stroke-opacity="0.72"/><text x="464" y="380" font-size="12" fill="#e6edf3" text-anchor="middle">802.11/WIDPS</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.67s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.67s" dur="0.3s" fill="freeze"/><rect x="529" y="360" width="62" height="32" rx="3" fill="#06090e" stroke="#c084fc" stroke-opacity="0.72"/><text x="560" y="380" font-size="12" fill="#e6edf3" text-anchor="middle">RPi 5</text></g>
+<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.72s" dur="0.3s" fill="freeze"/><animateTransform attributeName="transform" type="translate" from="20 0" to="0 0" begin="0.72s" dur="0.3s" fill="freeze"/><rect x="599" y="360" width="84" height="32" rx="3" fill="#06090e" stroke="#c084fc" stroke-opacity="0.72"/><text x="641" y="380" font-size="12" fill="#e6edf3" text-anchor="middle">JWT/RBAC</text></g>
+<rect x="20" y="88" width="860" height="2" fill="#00ff9c" opacity="0.16" filter="url(#glowG)"><animate attributeName="y" values="88;422;88" dur="5.2s" repeatCount="indefinite"/></rect>
+</g><path d="M12 0 H888 L900 12 V430 L888 442 H12 L0 430 V12 Z" fill="none" stroke="#00ff9c" stroke-opacity="0.4" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="0x01 · .text: DISASSEMBLY">
+<defs><clipPath id="rv7"><rect x="133" y="4" width="0" height="44"><animate attributeName="width" from="0" to="520" begin="0.10s" dur="0.45s" fill="freeze"/></rect></clipPath></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+
+<rect x="0" y="56" width="900" height="2" fill="#cbd5e1"/>
+<rect x="-180" y="56" width="180" height="2" fill="#0284c7">
+  <animate attributeName="x" values="-180;900" dur="3.4s" repeatCount="indefinite"/>
+</rect>
+<path d="M8 8 H111 L119 16 V40 H0 V16 Z" fill="#38bdf8"/>
+<text x="60" y="29" font-size="12.5" font-weight="700" fill="#06090e" text-anchor="middle" letter-spacing="1.2">0x01 · .text</text>
+<g clip-path="url(#rv7)"><text x="137" y="36" font-size="25" font-weight="700" fill="#0f172a" letter-spacing="2">DISASSEMBLY</text></g>
+<text x="896" y="35" font-size="12" fill="#475569" text-anchor="end" letter-spacing="0.8">// _start -&gt; sym.main</text>
+
+</svg>

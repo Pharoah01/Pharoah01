@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" viewBox="0 0 900 356" role="img" aria-label="Cyber ELF64 header for hexph4r40h.elf, unstripped x86-64/ARM64 binary. Elavarasan Thandapani, Offensive Security, DevOps, Reverse Engineer. hexpharoah.dev.">
+<defs><pattern id="crt" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" fill-opacity="0.24"/></pattern><pattern id="hexgrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#101b29" stroke-width="1"/></pattern><filter id="glowG" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glowR" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="glowB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="hframe"><path d="M14 0 H886 L900 14 V342 L886 356 H14 L0 342 V14 Z"/></clipPath><clipPath id="hticker"><rect x="0" y="322" width="900" height="34"/></clipPath><pattern id="hazard" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="12" fill="#ff2e63" fill-opacity="0.32"/></pattern><clipPath id="rv1"><rect x="38" y="66" width="0" height="58"><animate attributeName="width" from="0" to="610" begin="0.10s" dur="0.55s" fill="freeze"/></rect></clipPath><clipPath id="rv2"><rect x="38" y="136" width="0" height="24"><animate attributeName="width" from="0" to="610" begin="0.36s" dur="0.40s" fill="freeze"/></rect></clipPath><clipPath id="rv3"><rect x="38" y="162" width="0" height="24"><animate attributeName="width" from="0" to="610" begin="0.56s" dur="0.45s" fill="freeze"/></rect></clipPath><clipPath id="rv4"><rect x="38" y="188" width="0" height="24"><animate attributeName="width" from="0" to="610" begin="0.76s" dur="0.45s" fill="freeze"/></rect></clipPath><clipPath id="rv5"><rect x="38" y="214" width="0" height="24"><animate attributeName="width" from="0" to="610" begin="0.96s" dur="0.45s" fill="freeze"/></rect></clipPath></defs>
+<style>text{font-family:'Courier New',Courier,monospace}</style>
+
+<g clip-path="url(#hframe)">
+  <rect width="900" height="356" fill="#06090e"/>
+  <rect width="900" height="356" fill="url(#hexgrid)"/>
+  <rect width="900" height="356" fill="url(#crt)"/>
+
+  <!-- top loader bar + hazard corner -->
+  <rect x="0" y="0" width="900" height="32" fill="#111b27"/>
+  <rect x="0" y="0" width="44" height="32" fill="url(#hazard)"/>
+  <rect x="0" y="32" width="900" height="1.5" fill="#1e2d3f"/>
+  <rect x="0" y="32" width="170" height="1.5" fill="#38bdf8" filter="url(#glowB)"/>
+  <text x="54" y="20" font-size="11.5" font-weight="700" fill="#fbbf24" letter-spacing="1.2">7f 45 4c 46</text>
+  <text x="154" y="20" font-size="11" fill="#5c6f84" letter-spacing="0.9">| ELF64 · x86-64 / ARM64 · PIE · ENTRY: <tspan fill="#00ff9c">0x00401000</tspan></text>
+  <circle cx="702" cy="16" r="4.5" fill="#ff2e63" filter="url(#glowR)">
+    <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="714" y="20" font-size="10.5" font-weight="700" fill="#ff2e63" letter-spacing="1.4" filter="url(#glowR)">INT3 · GDB ATTACHED</text>
+
+  <!-- razor corner reticles -->
+  <path d="M12 24 V12 H24 M876 12 H888 V24 M888 296 V308 H876 M24 308 H12 V296" fill="none" stroke="#00ff9c" stroke-width="1.3" stroke-opacity="0.75"/>
+
+  <!-- heading -->
+  <text x="42" y="62" font-size="11" fill="#c084fc" letter-spacing="2.2">// ptrace(PTRACE_ATTACH, 1337) :: hexph4r40h.elf</text>
+  <g clip-path="url(#rv1)">
+    <text x="40" y="114" font-size="48" font-weight="700" fill="#e6edf3" letter-spacing="3.5" filter="url(#glowB)"><tspan fill="#38bdf8" font-size="28">sym.</tspan>HEXPH4R40H</text>
+  </g>
+  <rect x="42" y="124" width="180" height="2" fill="#00ff9c" filter="url(#glowG)"/>
+  <rect x="228" y="124" width="42" height="2" fill="#ff2e63" opacity="0.8"/>
+
+  <!-- ELF metadata fields -->
+  <g clip-path="url(#rv2)">
+    <text x="42" y="152" font-size="12.5" fill="#5c6f84" letter-spacing="1.3">IDENT</text>
+    <text x="144" y="152" font-size="15" font-weight="700" fill="#00ff9c">Elavarasan Thandapani</text>
+    <text x="348" y="152" font-size="12" fill="#c084fc">; hexpharoah.dev</text>
+  </g>
+  <g clip-path="url(#rv3)">
+    <text x="42" y="178" font-size="12.5" fill="#5c6f84" letter-spacing="1.3">TYPE</text>
+    <text x="144" y="178" font-size="14.5" fill="#e6edf3">ET_DYN <tspan fill="#fbbf24">(Offensive Sec · DevOps · RE)</tspan></text>
+  </g>
+  <g clip-path="url(#rv4)">
+    <text x="42" y="204" font-size="12.5" fill="#5c6f84" letter-spacing="1.3">VECTOR</text>
+    <text x="144" y="204" font-size="14.5" fill="#e6edf3">Web VAPT · BinExploit · Cloud/K8s · 802.11</text>
+  </g>
+  <g clip-path="url(#rv5)">
+    <text x="42" y="230" font-size="12.5" fill="#5c6f84" letter-spacing="1.3">EXEC</text>
+    <text x="144" y="230" font-size="14.5" font-weight="700" fill="#00ff9c" filter="url(#glowG)">ACTIVE</text>
+    <text x="206" y="230" font-size="14" fill="#e6edf3">— reversing binaries, hardening infra</text>
+  </g>
+  <rect x="528" y="216" width="8.5" height="16" fill="#00ff9c" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;1" keyTimes="0;0.1;0.4;0.7;1" begin="1.45s" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- checksec strip -->
+  <rect x="42" y="260" width="88" height="24" rx="3" fill="#111b27" stroke="#00ff9c" stroke-opacity="0.45"/><text x="51" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">RELRO:</text><text x="90" y="275.5" font-size="10" font-weight="700" fill="#00ff9c">FULL</text><rect x="137" y="260" width="81" height="24" rx="3" fill="#111b27" stroke="#00ff9c" stroke-opacity="0.45"/><text x="146" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">CANARY:</text><text x="192" y="275.5" font-size="10" font-weight="700" fill="#00ff9c">OK</text><rect x="225" y="260" width="54" height="24" rx="3" fill="#111b27" stroke="#38bdf8" stroke-opacity="0.45"/><text x="234" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">NX:</text><text x="253" y="275.5" font-size="10" font-weight="700" fill="#38bdf8">ON</text><rect x="286" y="260" width="60" height="24" rx="3" fill="#111b27" stroke="#38bdf8" stroke-opacity="0.45"/><text x="295" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">PIE:</text><text x="321" y="275.5" font-size="10" font-weight="700" fill="#38bdf8">ON</text><rect x="353" y="260" width="60" height="24" rx="3" fill="#111b27" stroke="#c084fc" stroke-opacity="0.45"/><text x="362" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">ASLR:</text><text x="394" y="275.5" font-size="10" font-weight="700" fill="#c084fc">2</text><rect x="420" y="260" width="74" height="24" rx="3" fill="#111b27" stroke="#fbbf24" stroke-opacity="0.45"/><text x="429" y="275.5" font-size="10" font-weight="700" fill="#5c6f84">STRIP:</text><text x="468" y="275.5" font-size="10" font-weight="700" fill="#fbbf24">NO</text>
+  <text x="42" y="303" font-size="10.5" fill="#5c6f84" letter-spacing="1.3">ORIGIN: CHENNAI, IN · OWASP SATHYABAMA LEAD · SIGTRAP READY</text>
+
+  <!-- right memory map + entropy panel -->
+  <g transform="translate(656 46)">
+    <rect width="214" height="202" rx="6" fill="#0b1119" stroke="#1e2d3f"/>
+    <text x="10" y="18" font-size="9.5" font-weight="700" fill="#c084fc" letter-spacing="1.3">VMA MAP // SHANNON H</text>
+    <text x="204" y="18" font-size="9" fill="#ff2e63" text-anchor="end">H:7.81</text>
+    <rect x="10" y="28" width="194" height="23" rx="2" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.65"/><rect x="10" y="28" width="3.5" height="23" fill="#38bdf8"/><text x="20" y="43.0" font-size="10" font-weight="700" fill="#38bdf8">.text</text><text x="155" y="42.7" font-size="9" fill="#5c6f84" text-anchor="end">0x401000 r-x</text><rect x="162" y="37.0" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="37.0" width="21" height="5" rx="1" fill="#38bdf8"/><rect x="10" y="56" width="194" height="20" rx="2" fill="#06090e" stroke="#fbbf24" stroke-opacity="0.65"/><rect x="10" y="56" width="3.5" height="20" fill="#fbbf24"/><text x="20" y="69.5" font-size="10" font-weight="700" fill="#fbbf24">.rodata</text><text x="155" y="69.2" font-size="9" fill="#5c6f84" text-anchor="end">0x402000 r--</text><rect x="162" y="63.5" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="63.5" width="16" height="5" rx="1" fill="#fbbf24"/><rect x="10" y="81" width="194" height="21" rx="2" fill="#06090e" stroke="#00ff9c" stroke-opacity="0.65"/><rect x="10" y="81" width="3.5" height="21" fill="#00ff9c"/><text x="20" y="95.0" font-size="10" font-weight="700" fill="#00ff9c">.symtab</text><text x="155" y="94.7" font-size="9" fill="#5c6f84" text-anchor="end">0x403000 r--</text><rect x="162" y="89.0" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="89.0" width="18" height="5" rx="1" fill="#00ff9c"/><rect x="10" y="107" width="194" height="19" rx="2" fill="#06090e" stroke="#c084fc" stroke-opacity="0.65"/><rect x="10" y="107" width="3.5" height="19" fill="#c084fc"/><text x="20" y="120.0" font-size="10" font-weight="700" fill="#c084fc">.data</text><text x="155" y="119.7" font-size="9" fill="#5c6f84" text-anchor="end">0x404000 rw-</text><rect x="162" y="114.0" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="114.0" width="14" height="5" rx="1" fill="#c084fc"/><rect x="10" y="131" width="194" height="18" rx="2" fill="#06090e" stroke="#38bdf8" stroke-opacity="0.65"/><rect x="10" y="131" width="3.5" height="18" fill="#38bdf8"/><text x="20" y="143.5" font-size="10" font-weight="700" fill="#38bdf8">.got</text><text x="155" y="143.2" font-size="9" fill="#5c6f84" text-anchor="end">0x405000 rw-</text><rect x="162" y="137.5" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="137.5" width="19" height="5" rx="1" fill="#38bdf8"/><rect x="10" y="154" width="194" height="22" rx="2" fill="#06090e" stroke="#ff2e63" stroke-opacity="0.65"/><rect x="10" y="154" width="3.5" height="22" fill="#ff2e63"/><text x="20" y="168.5" font-size="10" font-weight="700" fill="#ff2e63">.secret</text><text x="155" y="168.2" font-size="9" fill="#5c6f84" text-anchor="end">0x406000 r-?</text><rect x="162" y="162.5" width="34" height="5" rx="1" fill="#1e2d3f"/><rect x="162" y="162.5" width="31" height="5" rx="1" fill="#ff2e63"/>
+    <rect x="6" y="28" width="202" height="2" fill="#00ff9c" opacity="0.28" filter="url(#glowG)">
+      <animate attributeName="y" values="28;188;28" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- UNSTRIPPED cyber stamp -->
+  <g transform="translate(763 278) rotate(-6)">
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="1.25s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="scale" values="2.5;0.94;1" keyTimes="0;0.7;1" dur="0.3s" begin="1.25s" fill="freeze"/>
+      <rect x="-86" y="-17" width="172" height="34" rx="3" fill="#06090e" fill-opacity="0.88" stroke="#00ff9c" stroke-width="2" filter="url(#glowG)"/>
+      <text x="0" y="6" font-size="16.5" font-weight="700" fill="#00ff9c" text-anchor="middle" letter-spacing="3">UNSTRIPPED</text>
+    </g>
+  </g>
+
+  <!-- vertical cyber scanline -->
+  <rect x="0" y="33" width="900" height="2" fill="#38bdf8" opacity="0.14">
+    <animate attributeName="y" values="33;320;33" dur="6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- bottom opcode ticker -->
+  <rect x="0" y="322" width="900" height="34" fill="#111b27"/>
+  <rect x="0" y="322" width="900" height="1" fill="#1e2d3f"/>
+  <g clip-path="url(#hticker)">
+    <g>
+      <text x="0" y="344" font-size="12.5" fill="#38bdf8" opacity="0.9" xml:space="preserve">f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  f3 0f 1e fa  55  48 89 e5  48 83 ec 20  31 c0  e8 40 01 00 00  0f 05  90 cc  </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-560 0" dur="8.5s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <rect x="646" y="323" width="254" height="33" fill="#111b27"/>
+  <rect x="646" y="323" width="1" height="33" fill="#1e2d3f"/>
+  <text x="884" y="344" font-size="10.5" font-weight="700" fill="#fbbf24" text-anchor="end" letter-spacing="1.3">BASE 0x400000 · hexpharoah.dev</text>
+</g>
+<path d="M14 0 H886 L900 14 V342 L886 356 H14 L0 342 V14 Z" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2"/>
+
+</svg>
